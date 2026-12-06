@@ -92,6 +92,29 @@ const BrandName = styled.h1`
   letter-spacing: 0.02em;
   margin-bottom: 14px;
 `;
+const HeroGroup = styled.div`
+  max-width: 760px;
+  margin: 10px auto -30px;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  /* Soft fade into the page on every edge */
+  mask-image: radial-gradient(75% 70% at 50% 50%, #000 45%, transparent 100%);
+  -webkit-mask-image: radial-gradient(75% 70% at 50% 50%, #000 45%, transparent 100%);
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 62%;
+    opacity: 0.85;
+  }
+  @media (min-width: ${({ theme }) => theme.breakpoints.mobile}) {
+    aspect-ratio: 16 / 9;
+    margin-top: 20px;
+    img {
+      object-position: 50% 57%;
+    }
+  }
+`;
 const Tagline = styled.p`
   ${condensed};
   font-size: clamp(1.4rem, 5vw, 2rem);
@@ -176,6 +199,21 @@ const Values = styled.div`
 `;
 
 // ─── Levels ──────────────────────────────────────────────────────────────────
+// Faded class photo behind each level card
+const LEVEL_PHOTOS = ["/tmt/tmt-floor-seated.webp", "/tmt/tmt-pushup-line.webp", "/tmt-handstand-coaching.webp"];
+const LevelBg = styled.span<{ $src: string }>`
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(${({ $src }) => $src}) center 35% / cover no-repeat;
+  opacity: 0.22;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.85) 70%);
+  }
+`;
 const LevelGrid = styled.ol`
   display: grid;
   gap: 14px;
@@ -188,6 +226,7 @@ const LevelGrid = styled.ol`
   > li {
     ${glass};
     position: relative;
+    isolation: isolate;
     padding: 24px 22px;
     border-radius: 24px;
     overflow: hidden;
@@ -343,6 +382,9 @@ export const KidsBrandPage = ({ schedule }: { schedule: ReactNode }) => {
         <Tagline>
           Kids Calisthenics · Gymnastics · <Ember>Parkour</Ember>
         </Tagline>
+        <HeroGroup aria-hidden="true">
+          <img src="/tmt/tmt-group-cli.webp" width={900} height={1600} alt="" decoding="async" fetchPriority="high" />
+        </HeroGroup>
       </Hero>
 
       <PageSection style={{ paddingTop: 16 }}>
@@ -354,6 +396,7 @@ export const KidsBrandPage = ({ schedule }: { schedule: ReactNode }) => {
           <LevelGrid>
             {levels.items.map((l, i) => (
               <li key={l.level}>
+                <LevelBg $src={LEVEL_PHOTOS[i] ?? LEVEL_PHOTOS[0]} aria-hidden="true" />
                 <span className="num" aria-hidden="true">
                   {i + 1}
                 </span>
