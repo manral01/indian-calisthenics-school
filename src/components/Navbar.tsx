@@ -60,7 +60,14 @@ const Brand = styled(Link)`
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
-    max-width: calc(100% - 128px);
+    max-width: calc(100% - 116px);
+    gap: 8px !important;
+    padding-right: 12px !important;
+    img {
+      width: 30px !important;
+      height: 30px !important;
+      flex-basis: 30px !important;
+    }
   }
   display: flex;
   align-items: center;
@@ -82,11 +89,10 @@ const Brand = styled(Link)`
   }
 `;
 const Name = styled.span`
-  font-size: 0.85rem;
+  /* Full name always visible ("Indian Calisthenics School"), shrinks on small phones */
+  font-size: clamp(0.7rem, 3.2vw, 0.85rem);
   font-weight: 700;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
   @media (min-width: ${({ theme }) => theme.breakpoints.sm}) {
     font-size: 0.95rem;
   }

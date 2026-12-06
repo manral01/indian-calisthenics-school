@@ -8,17 +8,15 @@ import { Ember, condensed, emberButton, glass } from "./home/kit";
 
 const HeroSection = styled.section`
   position: relative;
-  min-height: calc(100svh - 72px - env(safe-area-inset-bottom));
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   overflow: hidden;
-  padding: 88px 20px 64px;
+  padding: 96px 20px 72px;
   color: #111111;
   @media (min-width: ${({ theme }) => theme.breakpoints.mobile}) {
-    min-height: 100svh;
-    padding: 110px 24px 80px;
+    padding: 132px 24px 96px;
   }
 `;
 
@@ -70,20 +68,6 @@ const Content = styled.div`
   }
 `;
 
-const Logo = styled.img`
-  width: 96px;
-  height: 96px;
-  border-radius: 24px;
-  margin-bottom: 20px;
-  box-shadow:
-    0 10px 40px rgba(255, 106, 0, 0.45),
-    0 0 0 1px rgba(17, 17, 17, 0.12);
-  @media (min-width: ${({ theme }) => theme.breakpoints.mobile}) {
-    width: 120px;
-    height: 120px;
-    border-radius: 28px;
-  }
-`;
 
 const outline = ``;
 
@@ -230,7 +214,6 @@ export const Hero = () => (
     <Backdrop aria-hidden="true" />
 
     <Content>
-      <Logo src="/logo-512.png" alt="Indian Calisthenics School logo" width={512} height={512} fetchPriority="high" />
       <Display>
         <span>Master Your Body</span>
         <Ember>Not Machines</Ember>
