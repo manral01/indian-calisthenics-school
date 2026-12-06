@@ -1,15 +1,12 @@
 // Homepage sections in the Calisthenics Lab India style. All prices and timings
 // come from trainingData.ts / programs.ts so the homepage, program pages and
 // demo form always agree.
-import { useRef } from "react";
+import { useRef, useState as useStateTabs } from "react";
 import styled, { keyframes } from "styled-components";
-import { ArrowRight, CalendarDays, ChevronLeft, ChevronRight, ExternalLink, MoonStar, Star, Sun, Users } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink, Globe, MapPin, Star } from "lucide-react";
 import { Link } from "../../router";
 import { DemoLink } from "../DemoBooking";
 import { trainingPrograms } from "../../data/trainingData";
-import { programsData } from "../../data/programs";
-import { programList } from "../../data/programPages";
 import { faqData } from "../../data/faq";
 import { business, phoneDisplay } from "../../data/business";
 import googleReviews from "../../data/googleReviews.json";
@@ -20,7 +17,6 @@ import {
   CheckList,
   Ember,
   Features,
-  Glass,
   Section,
   SectionHeading,
   Stack,
@@ -36,55 +32,59 @@ const adult = trainingPrograms.calisthenics;
 const kids = trainingPrograms.kids;
 const slots = (t: { label: string }[]) => t.map((s) => s.label);
 
-// ── Benefits ticker ───────────────────────────────────────────────────────────
+// ── Benefits: one point at a time, fading in and out ────────────────────────
 const SKILLS = ["Mind-Muscle Connection", "Muscle Coordination", "Mobility", "Flexibility", "Strength", "Fat Loss", "Muscle Gain"];
-const marquee = keyframes`
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+const POINT_SECONDS = 2.6;
+const pointFade = keyframes`
+  0% { opacity: 0; transform: translateY(10px); }
+  3% { opacity: 1; transform: none; }
+  ${(100 / 7 - 3).toFixed(2)}% { opacity: 1; transform: none; }
+  ${(100 / 7).toFixed(2)}% { opacity: 0; transform: translateY(-10px); }
+  100% { opacity: 0; }
 `;
-const Ticker = styled.div`
-  overflow: hidden;
-  border-block: 1px solid rgba(255, 255, 255, 0.1);
+const Points = styled.div`
+  position: relative;
+  height: 76px;
+  border-block: 1px solid rgba(255, 255, 255, 0.08);
   background: ${({ theme }) => theme.colors.background};
-  padding: 16px 0;
-  > div {
-    display: flex;
-    width: max-content;
-    animation: ${marquee} 40s linear infinite;
-  }
+  overflow: hidden;
   span {
     ${condensed};
+    position: absolute;
+    inset: 0;
     display: flex;
     align-items: center;
-    font-size: clamp(1.5rem, 5vw, 1.9rem);
+    justify-content: center;
+    gap: 16px;
+    font-size: clamp(1.6rem, 6vw, 2.2rem);
     letter-spacing: 0.2em;
-    color: rgba(255, 255, 255, 0.8);
-    padding-left: 40px;
+    color: rgba(255, 255, 255, 0.9);
+    opacity: 0;
+    animation: ${pointFade} ${SKILLS.length * POINT_SECONDS}s linear infinite both;
   }
   b {
     font-weight: 400;
-    padding-left: 40px;
     color: ${({ theme }) => theme.colors.accent};
   }
   @media (prefers-reduced-motion: reduce) {
-    > div {
+    span {
       animation: none;
+    }
+    span:first-child {
+      opacity: 1;
     }
   }
 `;
 export const SkillsTicker = () => (
-  <Ticker aria-hidden="true">
-    <div>
-      {[0, 1].map((copy) =>
-        SKILLS.map((s) => (
-          <span key={`${copy}-${s}`}>
-            {s}
-            <b>✦</b>
-          </span>
-        )),
-      )}
-    </div>
-  </Ticker>
+  <Points aria-label={SKILLS.join(", ")} role="img">
+    {SKILLS.map((s, i) => (
+      <span key={s} style={{ animationDelay: `${i * POINT_SECONDS}s` }} aria-hidden="true">
+        <b>✦</b>
+        {s}
+        <b>✦</b>
+      </span>
+    ))}
+  </Points>
 );
 
 // ── Plans & timings ─────────────────────────────────────────────────────────
@@ -136,213 +136,17 @@ const PlanTitle = styled.h2`
     color: white;
   }
 `;
-const Table = styled(Glass)`
-  max-width: 560px;
-  margin: 0 auto 28px;
-  border-radius: 24px;
-  overflow: hidden;
-`;
-const TableHead = styled.div`
-  ${ember};
-  ${condensed};
+const IntroText = styled.p`
+  max-width: 40rem;
+  margin: 0 auto;
   text-align: center;
-  color: #0a0a0a;
-  font-size: clamp(1.5rem, 6vw, 1.9rem);
-  padding: 8px 0 4px;
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.78);
 `;
-const Rows = styled.div`
-  padding: 12px 20px 20px;
-  @media (min-width: ${({ theme }) => theme.breakpoints.mobile}) {
-    padding: 12px 32px 20px;
-  }
-`;
-const Row = styled.div<{ $head?: boolean }>`
-  ${condensed};
-  display: grid;
-  grid-template-columns: 1fr 8.5rem;
-  font-size: ${({ $head }) => ($head ? "clamp(1.2rem, 5vw, 1.5rem)" : "clamp(1.3rem, 5.5vw, 1.8rem)")};
-  color: ${({ $head, theme }) => ($head ? theme.colors.accent : "white")};
-  letter-spacing: ${({ $head }) => ($head ? "0.08em" : "0.03em")};
-  border-bottom: ${({ $head }) => ($head ? "none" : "1px solid rgba(255,255,255,.1)")};
-  &:last-child {
-    border-bottom: none;
-  }
-  span {
-    padding: ${({ $head }) => ($head ? "4px 0" : "10px 0 7px")};
-  }
-  span:last-child {
-    padding-left: 18px;
-    border-left: ${({ $head }) => ($head ? "none" : "1px solid rgba(255,255,255,.1)")};
-  }
-`;
-const SideCard = styled(Glass)`
-  width: fit-content;
-  max-width: 100%;
-  margin: 0 auto 20px;
-  border-radius: 24px;
-  padding: 16px 22px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  > div:first-child {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    svg {
-      flex: none;
-      color: ${({ theme }) => theme.colors.accent};
-    }
-  }
-  p {
-    ${condensed};
-    line-height: 1;
-  }
-  .label span {
-    display: block;
-  }
-  .label span:first-child {
-    font-size: 1.6rem;
-  }
-  .label span:last-child {
-    font-size: 2rem;
-  }
-  .price {
-    font-size: 1.7rem;
-    text-align: center;
-    line-height: 1.15;
-  }
-  @media (min-width: ${({ theme }) => theme.breakpoints.sm}) {
-    flex-direction: row;
-    gap: 24px;
-    padding: 16px 32px;
-    .price {
-      text-align: left;
-      padding-left: 24px;
-      border-left: 1px solid rgba(255, 255, 255, 0.15);
-    }
-  }
-`;
-const TimingsTitle = styled.h2`
-  ${condensed};
-  text-align: center;
-  color: white;
-  font-size: clamp(4rem, 18vw, 5.5rem);
-  letter-spacing: 0.15em;
-  margin: 56px 0 36px;
-`;
-const TimingGrid = styled.div`
-  display: grid;
-  gap: 20px;
-  margin-bottom: 20px;
-  @media (min-width: ${({ theme }) => theme.breakpoints.mobile}) {
-    grid-template-columns: 1fr 1fr;
-  }
-`;
-const TimingCard = styled(Glass)`
-  border-radius: 24px;
-  padding: 22px 20px;
-  @media (min-width: ${({ theme }) => theme.breakpoints.mobile}) {
-    padding: 28px;
-  }
-`;
-const BadgeWrap = styled.div`
-  display: flex;
-  align-items: center;
-  > span:first-child {
-    position: relative;
-    z-index: 1;
-    flex: none;
-    display: grid;
-    place-items: center;
-    width: 56px;
-    height: 56px;
-    border-radius: 50%;
-    background: white;
-    color: ${({ theme }) => theme.colors.accent};
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
-  }
-  > span:last-child {
-    ${ember};
-    ${condensed};
-    margin-left: -16px;
-    padding: 6px 40px 2px 28px;
-    color: #0a0a0a;
-    font-size: clamp(1.5rem, 6vw, 1.9rem);
-    white-space: nowrap;
-    clip-path: polygon(0 0, 100% 0, calc(100% - 1rem) 50%, 100% 100%, 0 100%);
-  }
-`;
-const Badge = ({ Icon, label }: { Icon: LucideIcon; label: string }) => (
-  <BadgeWrap>
-    <span>
-      <Icon size={30} strokeWidth={1.75} />
-    </span>
-    <span>{label}</span>
-  </BadgeWrap>
-);
-const Slots = styled.div`
-  margin-top: 22px;
-  p {
-    font-size: 0.75rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: ${({ theme }) => theme.colors.accent};
-    margin-bottom: 4px;
-  }
-  li {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 0;
-    font-size: 1.15rem;
-    font-weight: 500;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  }
-  li:last-child {
-    border-bottom: none;
-  }
-  li::before {
-    content: "";
-    flex: none;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    ${ember};
-  }
-`;
-const SlotGroup = ({ title, times }: { title: string; times: string[] }) => (
-  <Slots>
-    <p>{title}</p>
-    <ul>
-      {times.map((t) => (
-        <li key={t}>{t}</li>
-      ))}
-    </ul>
-  </Slots>
-);
-const FeesLinks = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px 24px;
-  margin-top: 28px;
-  a {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    min-height: 44px;
-    font-weight: 700;
-    color: ${({ theme }) => theme.colors.accent};
-  }
-`;
-
-const memberships = programsData.filter((p) => p.level === "MEMBERSHIP");
-const priceOf = (t: { displayPrice: string }[]) => t.map((p) => p.displayPrice);
 
 export const PlansTimings = () => (
-  <Section $glow id="timings">
+  <Section $glow id="intro" style={{ paddingBottom: 24 }}>
     <Wrap $w={760}>
       <Ribbon>
         <i />
@@ -352,82 +156,15 @@ export const PlansTimings = () => (
         <i />
       </Ribbon>
       <PlanTitle>
-        <span>Choose Your Plan</span>
+        <span>Master Your Body</span>
         <span>
           &amp; Begin Your <Ember>Transformation</Ember>
         </span>
       </PlanTitle>
-
-      <Table $edge>
-        <TableHead>Calisthenics Memberships</TableHead>
-        <Rows>
-          <Row $head>
-            <span>Plans</span>
-            <span>Price</span>
-          </Row>
-          {memberships.map((m) => (
-            <Row key={m.name}>
-              <span>{m.name.replace("-", " ")}</span>
-              <span>{m.price}/-</span>
-            </Row>
-          ))}
-        </Rows>
-      </Table>
-
-      <SideCard $edge>
-        <div>
-          <CalendarDays size={52} strokeWidth={1.5} />
-          <p className="label">
-            <Ember>Monthly Weekend</Ember>
-            <span>Membership</span>
-          </p>
-        </div>
-        <p className="price">Adults – {priceOf(adult.weekendSession.pricing)[0]}/-</p>
-      </SideCard>
-
-      <SideCard $edge>
-        <div>
-          <Users size={52} strokeWidth={1.5} />
-          <p className="label">
-            <Ember>The Mighty Tribe</Ember>
-            <span>Kids 3+</span>
-          </p>
-        </div>
-        <p className="price">
-          Weekdays – {priceOf(kids.weekdaySession.pricing)[0]}/-
-          <br />
-          Weekends – {priceOf(kids.weekendSession.pricing)[0]}/-
-        </p>
-      </SideCard>
-
-      <TimingsTitle>Timings</TimingsTitle>
-      <TimingGrid>
-        <TimingCard $edge>
-          <Badge Icon={Sun} label="Morning Batches" />
-          <SlotGroup title="Adult Batches" times={slots(adult.weekdaySession.morningTimings)} />
-        </TimingCard>
-        <TimingCard $edge>
-          <Badge Icon={MoonStar} label="Evening Batches" />
-          <SlotGroup title="Kids Batch" times={slots(kids.weekdaySession.eveningTimings)} />
-          <SlotGroup title="Adult Batches" times={slots(adult.weekdaySession.eveningTimings)} />
-        </TimingCard>
-      </TimingGrid>
-      <TimingCard $edge>
-        <Badge Icon={Sun} label="Weekend Batches" />
-        <TimingGrid style={{ marginBottom: 0 }}>
-          <SlotGroup title="Adult · Sat & Sun" times={slots(adult.weekendSession.morningTimings)} />
-          <SlotGroup title="Kids · Sat & Sun" times={slots(kids.weekendSession.morningTimings)} />
-        </TimingGrid>
-      </TimingCard>
-
-      <FeesLinks>
-        <Link to="/training/calisthenics#timings">
-          Adult plans &amp; details <ArrowRight size={15} />
-        </Link>
-        <Link to="/training/kids#timings">
-          Kids plans &amp; details <ArrowRight size={15} />
-        </Link>
-      </FeesLinks>
+      <IntroText>
+        Bodyweight training that builds real strength, mobility and confidence. Coach-led, beginner friendly, and
+        now available online anywhere in the world or in person in Hyderabad.
+      </IntroText>
     </Wrap>
   </Section>
 );
@@ -473,33 +210,140 @@ export const Method = () => (
   </Section>
 );
 
-// ── Programs ────────────────────────────────────────────────────────────────
-const CARD_COPY: Record<string, { level: string; text: string; price?: string }> = {
-  calisthenics: { level: "All levels", text: "Group batches on weekday mornings, evenings and weekends.", price: "From ₹4,444/mo" },
-  kids: { level: "Kids 3+", text: "The Mighty Tribe: calisthenics, gymnastics & parkour.", price: "From ₹3,333/mo" },
-  "personal-training": { level: "1-on-1", text: "A coach and a plan built around your goals. In person or online.", price: "Online ₹15,000" },
-  "freestyle-parkour": { level: "Dynamic skills", text: "Bar flow, vaults and safe landings, step by step." },
-};
-const ProgramGrid = styled.div`
+// ── Choose your training: online (worldwide) or offline (Hyderabad) ─────────
+interface Option {
+  tag: string;
+  title: string;
+  text: string;
+  facts: string[];
+  price: string;
+  to: string;
+  cta: string;
+  featured?: boolean;
+}
+const ONLINE_OPTIONS: Option[] = [
+  {
+    tag: "Live group classes",
+    title: "Online Group Training",
+    text: "40-minute coach-led bodyweight sessions from home. Built for busy professionals, founders and moms.",
+    facts: ["Mon–Fri · morning & evening batches", "Beginner friendly", "First 3 sessions free"],
+    price: "From ₹4,444/month",
+    to: "/online-group-training",
+    cta: "See online group training",
+    featured: true,
+  },
+  {
+    tag: "1-on-1",
+    title: "Online Personal Training",
+    text: "Your own coach and a plan built around your goals, schedule and level, on live video calls.",
+    facts: ["Personal plan and form checks", "Flexible timings", "Any time zone"],
+    price: "₹15,000",
+    to: "/training/personal-training",
+    cta: "See personal training",
+  },
+];
+const OFFLINE_OPTIONS: Option[] = [
+  {
+    tag: "Weekdays",
+    title: "Group Training",
+    text: "Coach-led adult batches at the academy, from first push-up to advanced skills.",
+    facts: [
+      `Mornings ${slots(adult.weekdaySession.morningTimings)[0]?.split(" – ")[0] ?? ""} – ${slots(adult.weekdaySession.morningTimings).at(-1)?.split(" – ")[1] ?? ""}`,
+      `Evenings ${slots(adult.weekdaySession.eveningTimings)[0]?.split(" – ")[0] ?? ""} – ${slots(adult.weekdaySession.eveningTimings).at(-1)?.split(" – ")[1] ?? ""}`,
+      "Monday to Friday",
+    ],
+    price: `${adult.weekdaySession.pricing[0]?.displayPrice ?? ""}/month`,
+    to: "/training/calisthenics",
+    cta: "Batches & fees",
+    featured: true,
+  },
+  {
+    tag: "Sat & Sun",
+    title: "Weekend Group Sessions",
+    text: "Can't make weekdays? Train with the group every Saturday and Sunday morning.",
+    facts: [...slots(adult.weekendSession.morningTimings), "Saturday & Sunday"],
+    price: `${adult.weekendSession.pricing[0]?.displayPrice ?? ""}/month`,
+    to: "/training/calisthenics",
+    cta: "Weekend details",
+  },
+  {
+    tag: "1-on-1",
+    title: "Personal Training",
+    text: "Private sessions with a coach at the academy, planned around your goals.",
+    facts: ["Your own coach", "Flexible timings", "Any level"],
+    price: "On consultation",
+    to: "/training/personal-training",
+    cta: "Personal training",
+  },
+  {
+    tag: "Kids 3+ · The Mighty Tribe",
+    title: "Kids Batch",
+    text: "Calisthenics, gymnastics and parkour for kids, in small coached groups.",
+    facts: [
+      `Weekdays ${slots(kids.weekdaySession.eveningTimings).join(" & ")}`,
+      `Weekends ${slots(kids.weekendSession.morningTimings).join(", ")}`,
+    ],
+    price: `From ${kids.weekendSession.pricing[0]?.displayPrice ?? ""}/month`,
+    to: "/training/kids",
+    cta: "Kids batch details",
+  },
+];
+
+const Toggle = styled.div`
+  ${glass};
   display: grid;
-  gap: 14px;
-  @media (min-width: ${({ theme }) => theme.breakpoints.sm}) {
-    grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  max-width: 560px;
+  margin: 0 auto 32px;
+  padding: 6px;
+  border-radius: 999px;
+  button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 64px;
+    border-radius: 999px;
+    background: none;
+    color: rgba(255, 255, 255, 0.7);
+    transition: background 0.25s, color 0.25s;
+  }
+  button strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+  button small {
+    font-size: 0.75rem;
+    font-weight: 600;
+    opacity: 0.8;
+  }
+  button[aria-selected="true"] {
+    ${ember};
+    color: #0a0a0a;
   }
 `;
-const ProgramCard = styled(Link)`
+const OptionGrid = styled.div<{ $cols: number }>`
+  display: grid;
+  gap: 16px;
+  @media (min-width: ${({ theme }) => theme.breakpoints.mobile}) {
+    grid-template-columns: repeat(${({ $cols }) => $cols}, 1fr);
+  }
+`;
+const OptionCard = styled(Link)<{ $featured?: boolean }>`
   ${glass};
-  position: relative;
+  ${({ $featured }) => $featured && edgeEmber};
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 22px;
-  border-radius: 20px;
-  transition:
-    transform 0.25s,
-    border-color 0.25s;
+  padding: 26px 24px;
+  border-radius: 24px;
+  transition: transform 0.25s, border-color 0.25s;
   &:hover {
-    transform: translateY(-3px);
+    transform: translateY(-4px);
     border-color: rgba(255, 106, 0, 0.4);
   }
   small {
@@ -511,29 +355,142 @@ const ProgramCard = styled(Link)`
   }
   h3 {
     ${condensed};
-    font-size: 1.9rem;
+    margin: 10px 0 8px;
+    font-size: 2rem;
     line-height: 1;
+    color: white;
   }
-  p {
-    font-size: 0.92rem;
+  > p {
+    font-size: 0.93rem;
+    line-height: 1.6;
     color: rgba(255, 255, 255, 0.75);
-    line-height: 1.55;
   }
-  em {
-    font-style: normal;
-    font-weight: 700;
+  ul {
+    display: grid;
+    gap: 8px;
+    margin: 18px 0 20px;
+    padding: 0;
+    list-style: none;
   }
-  span {
+  li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.88);
+  }
+  li::before {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    ${ember};
+  }
+  .bottom {
     margin-top: auto;
-    padding-top: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .price {
+    font-weight: 800;
+    font-size: 1.05rem;
+    color: white;
+  }
+  .go {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: 700;
     color: ${({ theme }) => theme.colors.accent};
+    text-align: right;
   }
 `;
+const Where = styled.p`
+  text-align: center;
+  margin: -12px 0 28px;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.6);
+`;
+
+const OptionCards = ({ items }: { items: Option[] }) => (
+  <OptionGrid $cols={items.length > 2 ? 2 : items.length}>
+    {items.map((o) => (
+      <OptionCard key={o.title} to={o.to} $featured={o.featured}>
+        <small>{o.tag}</small>
+        <h3>{o.title}</h3>
+        <p>{o.text}</p>
+        <ul>
+          {o.facts.map((f) => (
+            <li key={f}>{f}</li>
+          ))}
+        </ul>
+        <div className="bottom">
+          <span className="price">{o.price}</span>
+          <span className="go">
+            {o.cta} <ArrowRight size={15} />
+          </span>
+        </div>
+      </OptionCard>
+    ))}
+  </OptionGrid>
+);
+
+export const ChooseTraining = () => {
+  const [mode, setMode] = useStateTabs<"online" | "offline">("online");
+  return (
+    <Section $glow id="training" style={{ scrollMarginTop: 60 }}>
+      <Wrap $w={1000}>
+        <SectionHeading eyebrow="Choose your training">
+          Online or <Ember>Offline?</Ember>
+        </SectionHeading>
+        <Toggle role="tablist" aria-label="Training type">
+          <button
+            type="button"
+            role="tab"
+            id="tab-online"
+            aria-selected={mode === "online"}
+            aria-controls="panel-online"
+            onClick={() => setMode("online")}
+          >
+            <strong>
+              <Globe size={18} aria-hidden="true" /> Online
+            </strong>
+            <small>Anywhere in the world</small>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-offline"
+            aria-selected={mode === "offline"}
+            aria-controls="panel-offline"
+            onClick={() => setMode("offline")}
+          >
+            <strong>
+              <MapPin size={18} aria-hidden="true" /> Offline
+            </strong>
+            <small>At our academy in Hyderabad</small>
+          </button>
+        </Toggle>
+        <div role="tabpanel" id="panel-online" aria-labelledby="tab-online" hidden={mode !== "online"}>
+          <Where>Live on video, from home. Join from any city or country.</Where>
+          <OptionCards items={ONLINE_OPTIONS} />
+        </div>
+        <div role="tabpanel" id="panel-offline" aria-labelledby="tab-offline" hidden={mode !== "offline"}>
+          <Where>Currently in Hyderabad. Rigs, bars, rings and coaches on the floor.</Where>
+          <OptionCards items={OFFLINE_OPTIONS} />
+        </div>
+      </Wrap>
+    </Section>
+  );
+};
+
+// ── Programs ────────────────────────────────────────────────────────────────
 const DemoCard = styled(DemoLink)`
   ${glass};
   ${edgeEmber};
@@ -592,36 +549,16 @@ const Eyebrow = styled.span`
 `;
 
 export const Programs = () => (
-  <Section id="skills">
+  <Section id="skills" style={{ paddingTop: 0 }}>
     <Wrap>
-      <SectionHeading eyebrow="Programs">
-        Train <Ember>Your Way</Ember>
-      </SectionHeading>
-      <ProgramGrid>
-        {programList.map((p) => {
-          const c = CARD_COPY[p.slug];
-          return (
-            <ProgramCard key={p.slug} to={p.path}>
-              <small>{c.level}</small>
-              <h3>{p.name}</h3>
-              <p>{c.text}</p>
-              {c.price && <em>{c.price}</em>}
-              <span>
-                Timings &amp; details <ArrowRight size={15} />
-              </span>
-            </ProgramCard>
-          );
-        })}
-      </ProgramGrid>
-
       <DemoCard>
-        <Eyebrow>Free Weekday Demo</Eyebrow>
+        <Eyebrow>Free Demo</Eyebrow>
         <h2>
           Experience the School – <Ember>On Us.</Ember>
         </h2>
         <p>
-          Your first session is <b>free on any weekday</b>, Monday to Friday, in any batch slot. Prefer the weekend?
-          A weekend demo is ₹800, and we adjust it in your package when you join.
+          <b>Online:</b> your first 3 live sessions are free. <b>At the academy:</b> your first session is free on
+          any weekday. A weekend demo is ₹800, adjusted in your package when you join.
         </p>
         <span>
           Book a demo <ArrowRight size={16} />
@@ -888,6 +825,7 @@ export const Community = () => (
 // ── At a glance & FAQ ───────────────────────────────────────────────────────
 const FACTS: [string, string][] = [
   ["Where", `${business.streetAddress}, Madhapur, Hyderabad ${business.postalCode}, near Mindspace and HITEC City`],
+  ["Online", "Live group training (from ₹4,444/month, first 3 sessions free) and online personal training (₹15,000), anywhere in the world"],
   ["Adult fees", "Weekdays ₹7,777/month (₹22,222 quarterly) · Weekends ₹4,444/month"],
   ["Kids (The Mighty Tribe, ages 3+)", "Weekdays ₹5,555/month · Weekends ₹3,333/month"],
   ["Timings", `Mon–Fri 6:30–9:30 AM & 6–9 PM (kids 5–7 PM) · Sat–Sun ${business.hours[2]?.display ?? ""}`],

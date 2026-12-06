@@ -1,6 +1,7 @@
 import { Hero } from "../components/Hero";
 import {
   AtAGlance,
+  ChooseTraining,
   Community,
   HomeFaq,
   Method,
@@ -12,8 +13,8 @@ import {
 } from "../components/home/Sections";
 import { Contact } from "../components/Contact";
 
-// Same layout as the Calisthenics Lab India homepage: photo hero, skills ticker,
-// plans & timings, the method, programs + free demo, offer, reviews, community,
+// Calm hero, fading benefits, intro, the method, choose your training
+// (online worldwide / offline Hyderabad), free demo, offer, reviews, community,
 // at-a-glance facts, FAQ and contact.
 export const Home = () => (
   <>
@@ -21,6 +22,7 @@ export const Home = () => (
     <SkillsTicker />
     <PlansTimings />
     <Method />
+    <ChooseTraining />
     <Programs />
     <Offer />
     <Reviews />
