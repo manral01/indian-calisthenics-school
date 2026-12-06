@@ -1,5 +1,5 @@
-// ICS Online Group Training: live 40-minute group classes, Monday to Friday.
-// Change prices, timings or the weekly plan here; the page reads everything from this file.
+// ICS Online Group Training: live 40-minute bodyweight classes, Monday to Friday.
+// Change prices, timings, quiz questions or the weekly overview here; the page reads everything from this file.
 import type { FAQItem } from "./faq";
 
 export const ONLINE = {
@@ -7,156 +7,62 @@ export const ONLINE = {
   name: "ICS Online Group Training",
   shortName: "Online Group Training",
   freeDemos: 3,
-  whatsappText:
-    "Hi, I'd like to book my 3 free demo sessions for ICS Online Group Training.",
+};
+
+/** CalisthenicsHQ database (same one the staff app and /pay page use). Publishable key, safe in the browser. */
+export const LEADS_API = {
+  url: "https://edfpofbtesqpchskctre.supabase.co/rest/v1/rpc/submit_online_lead",
+  key: "sb_publishable_itBgWy2b4ISFL4UNnCVyaw_dAJ3sBVJ",
 };
 
 export const sessionParts = [
-  { label: "Warm-up", minutes: 7, note: "Mobility and light movement to get joints and muscles ready" },
+  { label: "Warm-up", minutes: 7, note: "Wake up the joints and get the body ready" },
   { label: "Workout", minutes: 28, note: "The main training block for the day" },
-  { label: "Cool-down", minutes: 5, note: "Stretching and slow breathing to recover" },
-];
-
-export const whoItsFor = [
-  "Busy office workers with no time for the gym",
-  "Founders and business owners who can't step out to train",
-  "Total beginners: no fitness experience needed",
-  "Anyone who wants discipline and a fixed daily routine",
+  { label: "Cool-down", minutes: 5, note: "Stretch, breathe and recover" },
 ];
 
 export const quickFacts = [
   ["40 min", "per session"],
   ["Mon–Fri", "5 days a week"],
   ["AM & PM", "morning and evening batches"],
-  ["Home", "no gym needed"],
+  ["Beginner", "friendly, no experience needed"],
 ] as const;
 
-export const howItWorks = [
-  {
-    title: "Book your free demos",
-    text: "Message us on WhatsApp. Your first 3 sessions are free.",
-  },
-  {
-    title: "Try 3 live classes",
-    text: "Join any 3 classes, morning or evening, and see how it feels.",
-  },
-  {
-    title: "Join, and the demos count",
-    text: "If you join, your 3 demo sessions are counted as part of your program. Nothing is wasted.",
-  },
-  {
-    title: "Train live, 5 days a week",
-    text: "A coach leads you live, checks your form on camera and moves you up as you get stronger.",
-  },
+export const audience = [
+  { icon: "💼", title: "Busy office goers", text: "Long hours and no time for the gym? Train live before or after work." },
+  { icon: "🚀", title: "Founders and business owners", text: "Can't step out to train? 40 focused minutes from home keeps you sharp." },
+  { icon: "🏡", title: "Moms at home", text: "Fit a workout around home and family, without leaving the house." },
+  { icon: "🌱", title: "Total beginners", text: "Never trained before? Every move has an easy version. We start where you are." },
 ];
 
-export interface DayPlan {
-  day: string;
-  short: string;
-  focus: string;
-  goal: string;
-  warmup: string[];
-  workout: { name: string; beginner: string; intermediate: string; dose: string }[];
-  workoutFormat: string;
-  cooldown: string[];
-}
+export const howItWorks = [
+  { title: "Answer 7 quick questions", text: "Takes under a minute. It helps your coach plan for you." },
+  { title: "Try 3 free classes", text: "Join any 3 live classes, morning or evening." },
+  { title: "Join, and the demos count", text: "If you join, your 3 free sessions are counted as part of your plan." },
+  { title: "Train live, 5 days a week", text: "A coach leads you live, checks your form on camera and moves you up as you get stronger." },
+];
 
-export const weekPlan: DayPlan[] = [
-  {
-    day: "Monday",
-    short: "Mon",
-    focus: "Upper body: push and pull",
-    goal: "Build pushing and pulling strength with clean, controlled reps.",
-    warmup: ["Arm and wrist circles", "Cat-cow", "Scapula push-ups", "Plank shoulder taps", "Inchworm to plank"],
-    workoutFormat: "4 rounds · 30 sec rest between moves · 90 sec between rounds",
-    workout: [
-      { name: "Push-up", beginner: "Knee or incline push-up", intermediate: "Full push-up, 2 sec down", dose: "8–12 reps" },
-      { name: "Row", beginner: "Table row, knees bent", intermediate: "Table row, legs straight, or pull-up", dose: "8–10 reps" },
-      { name: "Pike push-up", beginner: "Pike hold, 20 sec", intermediate: "Pike push-up", dose: "8 reps" },
-      { name: "Reverse snow angels", beginner: "Arms only", intermediate: "2 sec hold at top", dose: "10–15 reps" },
-    ],
-    cooldown: ["Chest stretch", "Lat stretch", "Child's pose", "Slow breathing"],
-  },
-  {
-    day: "Tuesday",
-    short: "Tue",
-    focus: "Legs and core",
-    goal: "Strong legs, stable core and happier hips for people who sit all day.",
-    warmup: ["Leg swings", "Hip circles", "Slow squats", "Glute bridges", "Dead bug"],
-    workoutFormat: "Legs: 3 rounds · Core: 3 rounds of 30 sec on, 15 sec off",
-    workout: [
-      { name: "Squat", beginner: "Chair squat", intermediate: "Squat, 3 sec down", dose: "12–15 reps" },
-      { name: "Reverse lunge", beginner: "Hold a chair", intermediate: "Free reverse lunge", dose: "8–10 each leg" },
-      { name: "Glute bridge", beginner: "Two legs", intermediate: "Single leg", dose: "10–15 reps" },
-      { name: "Hollow hold", beginner: "Knees bent", intermediate: "Arms overhead", dose: "30 sec" },
-      { name: "Side plank", beginner: "On knees", intermediate: "Full side plank", dose: "30 sec" },
-    ],
-    cooldown: ["Quad stretch", "Hamstring stretch", "Figure-4 hip stretch", "Spinal twist"],
-  },
-  {
-    day: "Wednesday",
-    short: "Wed",
-    focus: "Skills + upper body",
-    goal: "Learn handstand, crow and L-sit while fresh, then add light strength.",
-    warmup: ["Wrist prep", "Wall slides", "Plank to down dog", "Scapula push-ups", "Hollow rocks"],
-    workoutFormat: "Skills: 16 min, short sets with full rest · Strength: 3 rounds",
-    workout: [
-      { name: "Handstand", beginner: "Wall walk or feet-on-chair pike hold", intermediate: "Chest-to-wall hold", dose: "4 × 15–30 sec" },
-      { name: "Crow pose", beginner: "Toes light on the floor", intermediate: "Full crow hold", dose: "4 × 5–15 sec" },
-      { name: "L-sit", beginner: "Tuck sit, feet touching", intermediate: "Tuck L-sit, feet up", dose: "4 × 10–20 sec" },
-      { name: "Diamond push-up", beginner: "On knees", intermediate: "Full", dose: "6–10 reps" },
-      { name: "Row", beginner: "Towel row", intermediate: "Table row, legs straight", dose: "10–12 reps" },
-    ],
-    cooldown: ["Wrist stretches", "Shoulder stretch", "Thread the needle", "Forward fold"],
-  },
-  {
-    day: "Thursday",
-    short: "Thu",
-    focus: "Endurance",
-    goal: "Build stamina with a full-body circuit. Keep moving at your own pace.",
-    warmup: ["Light jog in place", "Jumping jacks", "Arm circles", "Squats", "High knees"],
-    workoutFormat: "4 rounds · 40 sec work, 20 sec rest · 1 min between rounds",
-    workout: [
-      { name: "Burpee", beginner: "Step-back, no jump", intermediate: "Full burpee", dose: "40 sec" },
-      { name: "Mountain climbers", beginner: "Hands on chair", intermediate: "Fast, on floor", dose: "40 sec" },
-      { name: "Squat", beginner: "Bodyweight squat", intermediate: "Jump squat", dose: "40 sec" },
-      { name: "Push-up", beginner: "Knee or incline", intermediate: "Full push-up", dose: "40 sec" },
-      { name: "Skaters", beginner: "Step side to side", intermediate: "Jump side to side", dose: "40 sec" },
-      { name: "Plank", beginner: "On knees", intermediate: "With shoulder taps", dose: "40 sec" },
-    ],
-    cooldown: ["Slow walk and breathing", "Quad and hamstring stretch", "Chest stretch", "Child's pose"],
-  },
-  {
-    day: "Friday",
-    short: "Fri",
-    focus: "Upper body: push and pull",
-    goal: "New moves for the same muscles, with a fun ladder to finish the week.",
-    warmup: ["Arm and wrist circles", "Cat-cow", "Scapula push-ups", "Plank shoulder taps", "Inchworm to plank"],
-    workoutFormat: "Ladder 1-2-3-4-5-4-3-2-1 · then 3 strength rounds",
-    workout: [
-      { name: "Push-up + row ladder", beginner: "Incline push-up + towel row", intermediate: "Full push-up + table row", dose: "25 of each" },
-      { name: "Chair dips", beginner: "Knees bent", intermediate: "Legs straight", dose: "8–12 reps" },
-      { name: "Chin-up or row", beginner: "Towel row, palms up", intermediate: "Chin-up or underhand table row", dose: "6–12 reps" },
-      { name: "Superman hold", beginner: "Arms by sides", intermediate: "Arms overhead", dose: "20–30 sec" },
-    ],
-    cooldown: ["Chest stretch", "Triceps stretch", "Lat stretch", "Child's pose"],
-  },
+export const weekOverview = [
+  { day: "Mon", focus: "Upper body", text: "Push and pull strength" },
+  { day: "Tue", focus: "Legs and core", text: "Strong legs, stable core, healthier hips" },
+  { day: "Wed", focus: "Skills + upper body", text: "Handstand, crow and L-sit basics" },
+  { day: "Thu", focus: "Endurance", text: "Full-body circuit for stamina" },
+  { day: "Fri", focus: "Upper body", text: "Push and pull, with a fun finisher" },
 ];
 
 export const equipment = [
   "About 2 m × 2 m of clear floor",
   "A yoga mat",
-  "A sturdy chair and a sturdy table",
-  "A towel (for towel rows)",
-  "A wall for handstand practice",
-  "Pull-up bar: optional, we give swaps",
+  "A sturdy chair and table",
+  "A towel",
+  "Phone or laptop with a camera",
 ];
 
 export const progression = [
-  { week: "Week 1", title: "Learn the moves", text: "Focus on form. Most people start with the beginner version." },
-  { week: "Week 2", title: "Add reps", text: "+2 reps per move or +5 sec on holds." },
-  { week: "Week 3", title: "Level up", text: "Hit the top reps with good form? Move to the intermediate version." },
-  { week: "Week 4", title: "Test week", text: "Max push-ups, holds and circuit scores. See how far you've come." },
+  { week: "Week 1", title: "Learn the moves", text: "Focus on form at a comfortable pace." },
+  { week: "Week 2", title: "Build up", text: "A little more each session." },
+  { week: "Week 3", title: "Level up", text: "Ready? Move to harder versions." },
+  { week: "Week 4", title: "Test week", text: "See how far you've come." },
 ];
 
 export interface OnlinePlan {
@@ -174,16 +80,84 @@ export const onlinePlans: OnlinePlan[] = [
   { id: "half-yearly", name: "Half-yearly", price: "₹22,222", per: "/6 months", note: "Save ₹4,442" },
 ];
 
+// ─── Booking quiz ────────────────────────────────────────────────────────────
+export type QuizField =
+  | "persona"
+  | "goal"
+  | "fitness_level"
+  | "preferred_time"
+  | "days_per_week"
+  | "health"
+  | "plan_interest";
+
+export interface QuizQuestion {
+  field: QuizField;
+  /** Label used in the WhatsApp message */
+  label: string;
+  question: string;
+  options: string[];
+}
+
+export const quizQuestions: QuizQuestion[] = [
+  {
+    field: "persona",
+    label: "I am",
+    question: "First, who are you?",
+    options: ["Founder / business owner", "Corporate professional", "Mom at home", "Student", "Something else"],
+  },
+  {
+    field: "goal",
+    label: "Main goal",
+    question: "What's your main goal?",
+    options: [
+      "Lose weight",
+      "Get stronger and toned",
+      "Fix back or neck pain from sitting",
+      "More energy and stamina",
+      "Learn calisthenics skills",
+    ],
+  },
+  {
+    field: "fitness_level",
+    label: "Activity level",
+    question: "How active are you right now?",
+    options: ["Not active at all", "I walk or play sometimes", "I work out 1–2 times a week", "I work out regularly"],
+  },
+  {
+    field: "preferred_time",
+    label: "Preferred batch",
+    question: "Which batch suits you?",
+    options: ["Morning", "Evening", "Either is fine"],
+  },
+  {
+    field: "days_per_week",
+    label: "Days per week",
+    question: "How many days a week can you train?",
+    options: ["3 days", "4 days", "5 days (Mon–Fri)"],
+  },
+  {
+    field: "health",
+    label: "Health / injury",
+    question: "Any injury or health issue we should know about?",
+    options: ["No, all good", "Yes, I'll tell you"],
+  },
+  {
+    field: "plan_interest",
+    label: "Plan",
+    question: "Which plan are you interested in?",
+    options: [...onlinePlans.map((p) => `${p.name} ${p.price}`), "I'll decide after the free demos"],
+  },
+];
+
 export const onlineFaqs: FAQItem[] = [
   {
     question: "How long is each online class?",
     answer:
-      "Every class is 40 minutes: a 7-minute warm-up, a 28-minute workout and a 5-minute cool-down. It fits easily before or after office hours.",
+      "Every class is 40 minutes: a 7-minute warm-up, a 28-minute workout and a 5-minute cool-down. It fits easily before or after work, or around home and family.",
   },
   {
     question: "Do I need any equipment?",
-    answer:
-      "No gym is needed. You need a mat, a sturdy chair, a sturdy table and a towel. A pull-up bar is optional: we show table rows and towel rows instead.",
+    answer: "No gym is needed. A mat, a sturdy chair, a sturdy table and a towel are enough. A pull-up bar is optional.",
   },
   {
     question: "I've never worked out before. Is this for me?",
@@ -193,17 +167,15 @@ export const onlineFaqs: FAQItem[] = [
   {
     question: "Is this calisthenics?",
     answer:
-      "Yes. It's bodyweight training, which is what calisthenics means: push-ups, squats, rows, planks and more, using only your body. No machines, no weights.",
+      "Yes. It's bodyweight training, which is what calisthenics means: you train with your own body, no machines and no weights.",
   },
   {
     question: "How do the free demo sessions work?",
-    answer:
-      "Your first 3 sessions are free. If you join, those 3 sessions are counted as part of your program.",
+    answer: "Your first 3 sessions are free. If you join, those 3 sessions are counted as part of your plan.",
   },
   {
     question: "What if I miss a class?",
-    answer:
-      "You can join the other batch the same day: if you miss the morning class, join the evening one.",
+    answer: "You can join the other batch the same day: if you miss the morning class, join the evening one.",
   },
   {
     question: "What platform do you use?",
