@@ -139,7 +139,7 @@ export const quizQuestions: QuizQuestion[] = [
     field: "health",
     label: "Health / injury",
     question: "Any injury or health issue we should know about?",
-    options: ["No, all good", "Yes, I'll tell you"],
+    options: ["No, all good", "Back or neck pain", "Knee or joint pain", "Something else, I'll tell the coach"],
   },
   {
     field: "plan_interest",

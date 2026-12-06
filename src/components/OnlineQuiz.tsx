@@ -182,24 +182,18 @@ const TOTAL = quizQuestions.length + 1; // + contact step
 export const OnlineQuiz = () => {
   const [step, setStep] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
-  const [healthNote, setHealthNote] = useState("");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [city, setCity] = useState("");
   const [error, setError] = useState("");
   const [waUrl, setWaUrl] = useState<string | null>(null);
 
   const q = quizQuestions[step];
   const onContact = step === quizQuestions.length;
-  const needsHealthNote = q?.field === "health" && answers.health === q.options[1];
 
   const choose = (field: QuizField, value: string) => {
     setAnswers((a) => ({ ...a, [field]: value }));
     if (step === 0) trackEvent("demo_open", { from: "online_quiz" });
-    // The "Yes, I'll tell you" answer waits for the note; everything else moves on
-    if (!(field === "health" && value === quizQuestions.find((x) => x.field === "health")!.options[1])) {
-      setTimeout(() => setStep((s) => s + 1), 180);
-    }
+    setTimeout(() => setStep((s) => s + 1), 180);
   };
 
   const submit = (e: FormEvent) => {
@@ -209,17 +203,16 @@ export const OnlineQuiz = () => {
     if (digits.length < 10) return setError("Please enter a valid WhatsApp number.");
     setError("");
 
-    const health = answers.health === quizQuestions[5].options[1] ? healthNote.trim() || "Yes (will share)" : "None";
+    const health = answers.health ?? "-";
     const payload = {
       full_name: name.trim(),
       phone: phone.trim(),
-      city: city.trim(),
       persona: answers.persona ?? "",
       goal: answers.goal ?? "",
       fitness_level: answers.fitness_level ?? "",
       preferred_time: answers.preferred_time ?? "",
       days_per_week: answers.days_per_week ?? "",
-      health_note: health === "None" ? "" : health,
+      health_note: health === quizQuestions[5].options[0] ? "" : health,
       plan_interest: answers.plan_interest ?? "",
       source: "website_quiz",
     };
@@ -245,8 +238,7 @@ export const OnlineQuiz = () => {
       "",
       `Name: ${payload.full_name}`,
       `WhatsApp: ${payload.phone}`,
-      ...(payload.city ? [`City: ${payload.city}`] : []),
-      ...quizQuestions.map((x) => `${x.label}: ${x.field === "health" ? health : answers[x.field] ?? "-"}`),
+      ...quizQuestions.map((x) => `${x.label}: ${answers[x.field] ?? "-"}`),
     ];
     const wa = whatsappLink(lines.join("\n"));
     trackEvent("demo_submit", { from: "online_quiz" });
@@ -307,22 +299,6 @@ export const OnlineQuiz = () => {
               );
             })}
           </Options>
-          {needsHealthNote && (
-            <div style={{ marginTop: 16 }}>
-              <Field>
-                <span>Tell us briefly (optional)</span>
-                <textarea
-                  value={healthNote}
-                  maxLength={300}
-                  onChange={(e) => setHealthNote(e.target.value)}
-                  placeholder="e.g. lower back pain, knee injury last year"
-                />
-              </Field>
-              <Primary type="button" onClick={() => setStep((s) => s + 1)}>
-                Next
-              </Primary>
-            </div>
-          )}
         </>
       )}
 
@@ -345,10 +321,6 @@ export const OnlineQuiz = () => {
               placeholder="98765 43210"
               required
             />
-          </Field>
-          <Field>
-            <span>City (optional)</span>
-            <input value={city} onChange={(e) => setCity(e.target.value)} autoComplete="address-level2" maxLength={60} />
           </Field>
           {error && <Err role="alert">{error}</Err>}
           <Primary type="submit">
