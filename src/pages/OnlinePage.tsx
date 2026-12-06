@@ -133,7 +133,7 @@ const Segment = styled.div<{ $grow: number; $main?: boolean }>`
   min-width: 64px;
   font-size: 0.8rem;
   font-weight: 700;
-  background: ${({ $main, theme }) => ($main ? theme.gradients.fire : "#1F1F1F")};
+  background: ${({ $main, theme }) => ($main ? theme.gradients.fire : "#ECEAE6")};
   color: ${({ $main, theme }) => ($main ? theme.colors.onAccent : theme.colors.ink)};
 `;
 const Parts = styled.div`
@@ -288,8 +288,8 @@ const Plan = styled.div<{ $popular?: boolean }>`
   position: relative;
   padding: 24px;
   border-radius: ${({ theme }) => theme.radius.lg};
-  background: ${({ $popular }) => ($popular ? "rgba(255, 106, 0, 0.08)" : "#141414")};
-  border: 2px solid ${({ $popular, theme }) => ($popular ? theme.colors.accent : "rgba(255, 255, 255, 0.08)")};
+  background: ${({ $popular }) => ($popular ? "rgba(255, 106, 0, 0.08)" : "#F6F5F2")};
+  border: 2px solid ${({ $popular, theme }) => ($popular ? theme.colors.accent : "rgba(17, 17, 17, 0.08)")};
   h3 {
     font-size: 1rem;
     color: ${({ theme }) => theme.colors.muted};

@@ -22,7 +22,7 @@ interface Props {
 // ─── Styles — matching existing app design system ────────────────────────────
 const Backdrop = styled(motion.div)`
   position: fixed; inset: 0; z-index: 500;
-  background: rgba(0,0,0,.85);
+  background: rgba(17,17,17,.5);
   display: grid; place-items: center;
   padding: 16px;
   overflow-y: auto;
@@ -31,10 +31,10 @@ const Backdrop = styled(motion.div)`
 const Modal = styled(motion.div)`
   position: relative;
   width: 100%; max-width: 520px;
-  background: #141414;
-  border: 1px solid rgba(255,255,255,.10);
+  background: #F6F5F2;
+  border: 1px solid rgba(17, 17, 17, 0.10);
   border-radius: ${({ theme }) => theme.radius.lg};
-  box-shadow: 0 40px 80px rgba(0,0,0,.7);
+  box-shadow: 0 40px 80px rgba(17,17,17,.18);
   padding: 40px 36px 36px;
   @media (max-width: ${({ theme }) => theme.breakpoints.sm}) {
     padding: 28px 20px 24px;
@@ -44,16 +44,16 @@ const Modal = styled(motion.div)`
 const CloseBtn = styled.button`
   position: absolute; top: 18px; right: 18px;
   width: 36px; height: 36px; border-radius: 50%;
-  background: rgba(255,255,255,.08);
-  border: 1px solid rgba(255,255,255,.12);
-  color: white; cursor: pointer;
+  background: rgba(17, 17, 17, 0.08);
+  border: 1px solid rgba(17, 17, 17, 0.12);
+  color: #111111; cursor: pointer;
   display: grid; place-items: center;
   transition: background .2s;
   &:hover { background: rgba(255, 106, 0,.2); border-color: rgba(255, 106, 0,.4); }
 `;
 
 const ModalTitle = styled.h2`
-  font-size: 1.6rem; font-weight: 800; color: white; margin-bottom: 4px;
+  font-size: 1.6rem; font-weight: 800; color: #111111; margin-bottom: 4px;
 `;
 const ModalSub = styled.p`
   font-size: .8rem; color: ${({ theme }) => theme.colors.muted}; margin-bottom: 28px;
@@ -80,22 +80,22 @@ const Label = styled.label`
 `;
 const Input = styled.input<{ $error?: boolean }>`
   width: 100%; padding: 13px 16px;
-  background: #0F0F0F;
-  border: 1px solid ${({ $error }) => $error ? '#E85D00' : 'rgba(255,255,255,.10)'};
+  background: #F6F5F2;
+  border: 1px solid ${({ $error }) => $error ? '#E85D00' : 'rgba(17, 17, 17, 0.10)'};
   border-radius: ${({ theme }) => theme.radius.sm};
-  color: white; font-size: .9rem; font-family: inherit;
+  color: #111111; font-size: .9rem; font-family: inherit;
   outline: none; transition: border-color .2s;
   &:focus { border-color: ${({ theme }) => theme.colors.orange}; }
-  &::placeholder { color: rgba(255,255,255,.25); }
+  &::placeholder { color: rgba(17, 17, 17, 0.25); }
 `;
 const Select = styled.select<{ $error?: boolean }>`
   width: 100%; padding: 13px 16px;
-  background: #0F0F0F;
-  border: 1px solid ${({ $error }) => $error ? '#E85D00' : 'rgba(255,255,255,.10)'};
+  background: #F6F5F2;
+  border: 1px solid ${({ $error }) => $error ? '#E85D00' : 'rgba(17, 17, 17, 0.10)'};
   border-radius: ${({ theme }) => theme.radius.sm};
-  color: white; font-size: .9rem; font-family: inherit;
+  color: #111111; font-size: .9rem; font-family: inherit;
   outline: none; transition: border-color .2s; cursor: pointer;
-  option { background: #141414; }
+  option { background: #F6F5F2; }
   &:focus { border-color: ${({ theme }) => theme.colors.orange}; }
 `;
 const ErrorMsg = styled.span`
@@ -106,11 +106,11 @@ const ErrorMsg = styled.span`
 const SubmitBtn = styled.button<{ $disabled: boolean }>`
   width: 100%; padding: 15px;
   border-radius: ${({ theme }) => theme.radius.pill};
-  background: ${({ $disabled, theme }) => $disabled ? 'rgba(255,255,255,.06)' : theme.gradients.fire};
-  color: ${({ $disabled, theme }) => $disabled ? 'rgba(255,255,255,.3)' : theme.colors.onAccent};
+  background: ${({ $disabled, theme }) => $disabled ? 'rgba(17, 17, 17, 0.06)' : theme.gradients.fire};
+  color: ${({ $disabled, theme }) => $disabled ? 'rgba(17, 17, 17, 0.3)' : theme.colors.onAccent};
   font-size: .88rem; font-weight: 800; letter-spacing: .05em;
   cursor: ${({ $disabled }) => $disabled ? 'not-allowed' : 'pointer'};
-  border: 1px solid ${({ $disabled }) => $disabled ? 'rgba(255,255,255,.08)' : 'transparent'};
+  border: 1px solid ${({ $disabled }) => $disabled ? 'rgba(17, 17, 17, 0.08)' : 'transparent'};
   box-shadow: ${({ $disabled, theme }) => $disabled ? 'none' : theme.shadows.glow};
   transition: opacity .2s, transform .2s;
   margin-top: 8px;

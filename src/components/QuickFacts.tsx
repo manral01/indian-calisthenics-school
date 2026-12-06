@@ -37,7 +37,7 @@ const List = styled.dl`
   dd {
     margin: 0;
     line-height: 1.55;
-    color: rgba(255, 255, 255, 0.86);
+    color: rgba(17, 17, 17, 0.86);
   }
   @media (min-width: ${({ theme }) => theme.breakpoints.mobile}) {
     grid-template-columns: 1fr 1fr;

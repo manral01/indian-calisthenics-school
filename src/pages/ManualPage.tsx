@@ -49,7 +49,7 @@ const Paper = styled.article`
   padding: 28px 20px 22px;
   max-width: 820px;
   margin: 0 auto;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 20px 50px rgba(17, 17, 17, 0.12);
   font-family: Georgia, "DejaVu Serif", "Times New Roman", serif;
   font-size: 1.02rem;
   line-height: 1.72;

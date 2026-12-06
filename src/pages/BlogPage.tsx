@@ -145,7 +145,7 @@ const Article = styled.article`
     margin: 36px 0 14px;
   }
   p {
-    color: rgba(255, 255, 255, 0.82);
+    color: rgba(17, 17, 17, 0.82);
     font-size: 1.05rem;
     line-height: 1.8;
     margin-bottom: 16px;

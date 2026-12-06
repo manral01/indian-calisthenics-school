@@ -13,8 +13,8 @@ const Wrap = styled.div`
   margin: auto;
   padding: 32px;
   border-radius: ${({ theme }) => theme.radius.lg};
-  background: #141414;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #F6F5F2;
+  border: 1px solid rgba(17, 17, 17, 0.08);
   box-shadow: ${({ theme }) => theme.shadows.card};
   @media (max-width: ${({ theme }) => theme.breakpoints.sm}) {
     padding: 24px 20px;
@@ -31,7 +31,7 @@ const H = styled.h2`
   font-size: clamp(2rem, 5vw, 3.2rem);
   font-weight: 800;
   margin-bottom: 20px;
-  color: white;
+  color: #111111;
 `;
 const Grid = styled.div`
   display: grid;
@@ -52,7 +52,7 @@ const Info = styled.div`
   }
   strong {
     display: block;
-    color: white;
+    color: #111111;
   }
   a {
     text-decoration: underline;

@@ -23,7 +23,7 @@ const Header = styled.div`
 const H = styled.h2`
   font-size: clamp(2.2rem, 5vw, 3.6rem);
   font-weight: 800;
-  color: white;
+  color: #111111;
   margin-bottom: 14px;
   span {
     color: ${({ theme }) => theme.colors.accent};
@@ -51,8 +51,8 @@ const Card = styled.article`
   position: relative;
   overflow: hidden;
   border-radius: ${({ theme }) => theme.radius.md};
-  background: #0d0d0d;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #FFFFFF;
+  border: 1px solid rgba(17, 17, 17, 0.08);
   box-shadow: ${({ theme }) => theme.shadows.card};
   transition: border-color 0.3s ease, transform 0.3s ease;
   &:hover {
@@ -84,10 +84,10 @@ const Card = styled.article`
     inset: 0;
     background: linear-gradient(
       0deg,
-      rgba(10, 10, 10, 0.88) 0%,
-      rgba(10, 10, 10, 0.55) 35%,
-      rgba(10, 10, 10, 0.12) 65%,
-      rgba(10, 10, 10, 0) 100%
+      rgba(255, 255, 255, 0.88) 0%,
+      rgba(255, 255, 255, 0.55) 35%,
+      rgba(255, 255, 255, 0.12) 65%,
+      rgba(255, 255, 255, 0) 100%
     );
   }
 `;
@@ -107,7 +107,7 @@ const Level = styled.p`
   white-space: nowrap;
   padding: 4px 9px;
   border-radius: ${({ theme }) => theme.radius.pill};
-  background: rgba(10, 10, 10, 0.7);
+  background: rgba(255, 255, 255, 0.7);
   text-shadow: none;
   font-size: 0.62rem;
   color: ${({ theme }) => theme.colors.accent};
@@ -123,7 +123,7 @@ const Title = styled.h3`
   font-size: 1.05rem;
   font-weight: 700;
   margin-bottom: 8px;
-  color: white;
+  color: #111111;
   @media (min-width: ${({ theme }) => theme.breakpoints.sm}) {
     font-size: 1.6rem;
   }
@@ -132,7 +132,7 @@ const Title = styled.h3`
 const Desc = styled.p`
   font-size: 0.9rem;
   line-height: 1.6;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(17, 17, 17, 0.78);
   margin-bottom: 14px;
   max-width: 34ch;
   /* Too cramped on small squares: title + link only */
@@ -144,7 +144,7 @@ const Desc = styled.p`
 const Price = styled.p`
   font-size: 0.82rem;
   font-weight: 600;
-  color: white;
+  color: #111111;
   margin: -2px 0 10px;
   strong {
     color: ${({ theme }) => theme.colors.accent};

@@ -34,7 +34,7 @@ const Backdrop = styled.div`
   z-index: 300;
   display: grid;
   place-items: end center;
-  background: rgba(0, 0, 0, 0.7);
+  background: rgba(17, 17, 17, 0.45);
   backdrop-filter: blur(4px);
   @media (min-width: ${({ theme }) => theme.breakpoints.sm}) {
     place-items: center;
@@ -51,7 +51,7 @@ const Sheet = styled.form`
   border-radius: 20px 20px 0 0;
   background: ${({ theme }) => theme.colors.surface};
   border: 1px solid ${({ theme }) => theme.colors.border};
-  box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 -20px 60px rgba(17, 17, 17, 0.18);
   @media (min-width: ${({ theme }) => theme.breakpoints.sm}) {
     border-radius: ${({ theme }) => theme.radius.lg};
     padding: 32px 30px 28px;
@@ -75,8 +75,8 @@ const Close = styled.button`
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  color: white;
-  background: rgba(255, 255, 255, 0.06);
+  color: #111111;
+  background: rgba(17, 17, 17, 0.06);
 `;
 const Field = styled.label`
   display: block;
@@ -95,8 +95,8 @@ const Field = styled.label`
     padding: 0 14px;
     border-radius: ${({ theme }) => theme.radius.sm};
     border: 1px solid ${({ theme }) => theme.colors.border};
-    background: #0d0d0d;
-    color: white;
+    background: #FFFFFF;
+    color: #111111;
     font: inherit;
     font-size: 16px; /* prevents iOS zoom on focus */
   }

@@ -17,13 +17,13 @@ export const Ember = styled.span`
 `;
 
 export const glass = css`
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015));
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, rgba(17, 17, 17, 0.055), rgba(17, 17, 17, 0.015));
+  border: 1px solid rgba(17, 17, 17, 0.08);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   box-shadow:
-    0 24px 60px -30px rgba(0, 0, 0, 0.9),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    0 20px 50px -30px rgba(17, 17, 17, 0.25),
+    inset 0 1px 0 rgba(17, 17, 17, 0.06);
 `;
 
 /** Gradient hairline border; put on an element that has a border-radius. */
@@ -40,7 +40,7 @@ export const edgeEmber = css`
       140deg,
       rgba(255, 177, 92, 0.9),
       rgba(255, 106, 0, 0.25) 35%,
-      rgba(255, 255, 255, 0.06) 60%,
+      rgba(17, 17, 17, 0.06) 60%,
       rgba(226, 83, 26, 0.65)
     );
     -webkit-mask:
@@ -111,7 +111,7 @@ const HeadingWrap = styled.div`
   h2 {
     ${condensed};
     margin-top: 16px;
-    color: white;
+    color: #111111;
     font-size: clamp(3rem, 12vw, 4.5rem);
     line-height: 0.9;
     letter-spacing: 0.02em;
@@ -189,7 +189,7 @@ const AccButton = styled.button`
   gap: 16px;
   padding: 20px;
   background: none;
-  color: white;
+  color: #111111;
   text-align: left;
   @media (min-width: ${({ theme }) => theme.breakpoints.mobile}) {
     gap: 24px;
@@ -223,7 +223,7 @@ const AccIcon = styled.span<{ $open: boolean }>`
           transform: rotate(45deg);
         `
       : css`
-          border: 1px solid rgba(255, 255, 255, 0.15);
+          border: 1px solid rgba(17, 17, 17, 0.15);
           color: ${({ theme }) => theme.colors.accent};
         `}
 `;
@@ -289,8 +289,8 @@ const FeatureGrid = styled.ul`
     gap: 8px;
     padding: 20px;
     border-radius: 12px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(17, 17, 17, 0.03);
+    border: 1px solid rgba(17, 17, 17, 0.05);
   }
   strong {
     ${ember};
@@ -304,7 +304,7 @@ const FeatureGrid = styled.ul`
   p {
     font-size: 0.9rem;
     line-height: 1.6;
-    color: rgba(255, 255, 255, 0.75);
+    color: rgba(17, 17, 17, 0.75);
   }
 `;
 export const Features = ({ items }: { items: { title: string; desc: string }[] }) => (
@@ -358,7 +358,7 @@ export const CheckList = ({ items }: { items: string[] }) => (
 export const BodyText = styled.p`
   font-size: 1.02rem;
   line-height: 1.7;
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(17, 17, 17, 0.88);
   margin-bottom: 22px;
   &:last-child {
     margin-bottom: 0;

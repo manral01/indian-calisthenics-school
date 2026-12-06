@@ -14,7 +14,7 @@ const HeroSection = styled.section`
   justify-content: center;
   overflow: hidden;
   padding: 88px 20px 64px;
-  color: white;
+  color: #111111;
   @media (min-width: ${({ theme }) => theme.breakpoints.mobile}) {
     min-height: 100svh;
     padding: 110px 24px 80px;
@@ -35,8 +35,8 @@ const Backdrop = styled.div`
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+      linear-gradient(rgba(17, 17, 17, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(17, 17, 17, 0.035) 1px, transparent 1px);
     background-size: 56px 56px;
     mask-image: radial-gradient(70% 60% at 50% 45%, #000 30%, transparent 80%);
     -webkit-mask-image: radial-gradient(70% 60% at 50% 45%, #000 30%, transparent 80%);
@@ -76,7 +76,7 @@ const Logo = styled.img`
   margin-bottom: 20px;
   box-shadow:
     0 10px 40px rgba(255, 106, 0, 0.45),
-    0 0 0 1px rgba(255, 255, 255, 0.12);
+    0 0 0 1px rgba(17, 17, 17, 0.12);
   @media (min-width: ${({ theme }) => theme.breakpoints.mobile}) {
     width: 120px;
     height: 120px;
@@ -84,21 +84,9 @@ const Logo = styled.img`
   }
 `;
 
-const outline = `
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.65);
-`;
+const outline = ``;
 
-const Title = styled.h1`
-  ${condensed};
-  ${outline};
-  font-size: clamp(1.5rem, 6vw, 2.25rem);
-  letter-spacing: 0.12em;
-  line-height: 1.1;
-  margin-bottom: 16px;
-  color: white;
-`;
-
-const Display = styled.p`
+const Display = styled.h1`
   ${condensed};
   ${outline};
   font-size: clamp(3.6rem, 17vw, 7rem);
@@ -114,10 +102,10 @@ const Sub = styled.p`
   max-width: 40rem;
   font-size: 0.9rem;
   line-height: 1.7;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(17, 17, 17, 0.9);
   margin-bottom: 32px;
   a {
-    color: white;
+    color: #111111;
     text-decoration: underline;
     text-decoration-color: rgba(255, 106, 0, 0.6);
     text-underline-offset: 4px;
@@ -156,7 +144,7 @@ const Cta2 = styled(DemoLink)`
   min-height: 56px;
   padding: 0 32px;
   border-radius: 999px;
-  color: white;
+  color: #111111;
   font-weight: 700;
   font-size: 0.95rem;
   letter-spacing: 0.12em;
@@ -179,7 +167,7 @@ const Chips = styled.div`
     border-radius: 999px;
     font-size: 0.78rem;
     font-weight: 600;
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(17, 17, 17, 0.85);
   }
   b {
     color: ${({ theme }) => theme.colors.accent};
@@ -196,7 +184,7 @@ const Socials = styled.div`
     width: 46px;
     height: 46px;
     border-radius: 50%;
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(17, 17, 17, 0.8);
     transition:
       color 0.2s,
       transform 0.2s;
@@ -213,7 +201,7 @@ const ScrollCue = styled.a`
   left: 50%;
   z-index: 2;
   transform: translateX(-50%);
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(17, 17, 17, 0.5);
   svg {
     animation: ${keyframes`0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}`} 1.4s ease-in-out infinite;
   }
@@ -233,9 +221,6 @@ export const Hero = () => (
 
     <Content>
       <Logo src="/logo-512.png" alt="Indian Calisthenics School logo" width={512} height={512} fetchPriority="high" />
-      <Title>
-        Calisthenics <Ember>Online Worldwide</Ember> &amp; in <Ember>Madhapur, Hyderabad</Ember>
-      </Title>
       <Display>
         <span>Master Your Body</span>
         <Ember>Not Machines</Ember>

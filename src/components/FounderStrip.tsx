@@ -15,7 +15,7 @@ const Card = styled.div<{ $withPhoto: boolean }>`
   align-items: center;
   padding: 28px 22px;
   border-radius: ${({ theme }) => theme.radius.lg};
-  background: linear-gradient(135deg, rgba(255, 106, 0, 0.1), rgba(20, 20, 20, 0.95) 45%), #141414;
+  background: linear-gradient(135deg, rgba(255, 106, 0, 0.1), rgba(20, 20, 20, 0.95) 45%), #F6F5F2;
   border: 1px solid rgba(255, 106, 0, 0.22);
   @media (min-width: ${({ theme }) => theme.breakpoints.mobile}) {
     grid-template-columns: ${({ $withPhoto }) => ($withPhoto ? "220px 1fr auto" : "1fr auto")};
@@ -61,8 +61,8 @@ const Creds = styled.ul`
     gap: 7px;
     padding: 8px 14px;
     border-radius: ${({ theme }) => theme.radius.pill};
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(17, 17, 17, 0.05);
+    border: 1px solid rgba(17, 17, 17, 0.1);
     font-size: 0.85rem;
     font-weight: 600;
   }

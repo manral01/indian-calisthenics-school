@@ -47,11 +47,11 @@ const Header = styled.header`
 `;
 const Pill = styled.div`
   pointer-events: auto;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(17, 17, 17, 0.12);
   border-radius: ${({ theme }) => theme.radius.pill};
-  background: rgba(10, 10, 10, 0.78);
+  background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(16px);
-  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 8px 28px rgba(17, 17, 17, 0.10);
 `;
 const Brand = styled(Link)`
   pointer-events: auto;
@@ -68,11 +68,11 @@ const Brand = styled(Link)`
   gap: 10px;
   min-width: 0;
   padding: 7px 16px 7px 7px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(17, 17, 17, 0.12);
   border-radius: ${({ theme }) => theme.radius.pill};
-  background: rgba(10, 10, 10, 0.78);
+  background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(16px);
-  color: white;
+  color: #111111;
   img {
     width: 34px;
     height: 34px;
@@ -106,7 +106,7 @@ const DesktopLinks = styled(Pill).attrs({ as: "nav" })`
     border-radius: ${({ theme }) => theme.radius.pill};
     font-size: 0.85rem;
     font-weight: 600;
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(17, 17, 17, 0.8);
     background: none;
     white-space: nowrap;
     &:hover,
@@ -135,10 +135,10 @@ const DropdownPanel = styled.div`
   display: grid;
   padding: 6px;
   border-radius: ${({ theme }) => theme.radius.md};
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(14, 14, 14, 0.97);
+  border: 1px solid rgba(17, 17, 17, 0.12);
+  background: rgba(255, 255, 255, 0.97);
   backdrop-filter: blur(16px);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 18px 40px rgba(17, 17, 17, 0.12);
   /* hover bridge so the menu doesn't close crossing the gap */
   &::before {
     content: "";
@@ -156,11 +156,11 @@ const DropdownPanel = styled.div`
     border-radius: ${({ theme }) => theme.radius.sm};
     font-size: 0.9rem;
     font-weight: 600;
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(17, 17, 17, 0.85);
     &:hover,
     &[aria-current="page"] {
       color: ${({ theme }) => theme.colors.accent};
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(17, 17, 17, 0.04);
     }
   }
 `;
@@ -193,9 +193,9 @@ const MenuButton = styled.button`
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  color: white;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(10, 10, 10, 0.78);
+  color: #111111;
+  border: 1px solid rgba(17, 17, 17, 0.12);
+  background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(16px);
   @media (min-width: ${({ theme }) => theme.breakpoints.mobile}) {
     display: none;
@@ -210,8 +210,8 @@ const MobilePanel = styled.nav`
   display: grid;
   padding: 8px;
   border-radius: ${({ theme }) => theme.radius.lg};
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(10, 10, 10, 0.96);
+  border: 1px solid rgba(17, 17, 17, 0.12);
+  background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(16px);
   max-height: calc(100svh - 84px);
   overflow-y: auto;
@@ -226,7 +226,7 @@ const MobilePanel = styled.nav`
     &[aria-current="page"],
     &:hover {
       color: ${({ theme }) => theme.colors.accent};
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(17, 17, 17, 0.04);
     }
   }
   @media (min-width: ${({ theme }) => theme.breakpoints.mobile}) {
@@ -238,7 +238,7 @@ const MenuBackdrop = styled.div`
   position: fixed;
   inset: 0;
   z-index: 98;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(17, 17, 17, 0.35);
   @media (min-width: ${({ theme }) => theme.breakpoints.mobile}) {
     display: none;
   }

@@ -42,7 +42,7 @@ const Top = styled.div`
 const Progress = styled.div<{ $pct: number }>`
   height: 6px;
   border-radius: 99px;
-  background: #222;
+  background: #ECEAE6;
   margin-bottom: 24px;
   overflow: hidden;
   &::after {
@@ -74,7 +74,7 @@ const Option = styled.button<{ $on: boolean }>`
   font-size: 1rem;
   font-weight: 600;
   color: ${({ theme }) => theme.colors.ink};
-  background: ${({ $on }) => ($on ? "rgba(255, 106, 0, 0.12)" : "#0f0f0f")};
+  background: ${({ $on }) => ($on ? "rgba(255, 106, 0, 0.12)" : "#F6F5F2")};
   border: 1.5px solid ${({ $on, theme }) => ($on ? theme.colors.accent : theme.colors.border)};
   transition: border-color 0.15s, background 0.15s;
   &:hover {
@@ -102,8 +102,8 @@ const Field = styled.label`
     padding: 12px 14px;
     border-radius: ${({ theme }) => theme.radius.sm};
     border: 1px solid ${({ theme }) => theme.colors.border};
-    background: #0d0d0d;
-    color: white;
+    background: #FFFFFF;
+    color: #111111;
     font: inherit;
     font-size: 16px; /* prevents iOS zoom on focus */
   }
