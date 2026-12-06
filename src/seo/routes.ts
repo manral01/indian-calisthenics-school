@@ -5,6 +5,7 @@ import { blogPosts } from "../data/blogPosts";
 import { faqData } from "../data/faq";
 import { COURSE } from "../data/course";
 import { courseFaqs } from "../data/courseFaq";
+import { ONLINE, onlineFaqs } from "../data/onlineProgram";
 import { OG_IMAGE, type SiteImage } from "../data/images";
 import {
   articleSchema,
@@ -27,6 +28,7 @@ export type PageKind =
   | { kind: "blog" }
   | { kind: "post"; slug: string }
   | { kind: "course" }
+  | { kind: "online" }
   | { kind: "login" }
   | { kind: "learn" }
   | { kind: "manual" }
@@ -84,6 +86,18 @@ export const routes: RouteMeta[] = [
       lastmod: SITE_UPDATED,
     };
   }),
+  {
+    path: ONLINE.path,
+    title: "Online Calisthenics Group Classes | ICS Online Group Training",
+    description:
+      "Live 40-minute online calisthenics group classes from home, Monday to Friday, morning and evening. Warm-up, workout and cool-down. First 3 sessions free.",
+    page: { kind: "online" },
+    breadcrumbs: [home, { name: ONLINE.shortName, path: ONLINE.path }],
+    schema: withCrumbs([home, { name: ONLINE.shortName, path: ONLINE.path }], [
+      faqSchema(onlineFaqs),
+    ]),
+    lastmod: "2026-12-07",
+  },
   {
     path: "/about",
     title: "About Indian Calisthenics School, Madhapur, Hyderabad",

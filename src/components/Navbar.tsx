@@ -3,6 +3,7 @@ import styled from "styled-components";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { business } from "../data/business";
 import { COURSE } from "../data/course";
+import { ONLINE } from "../data/onlineProgram";
 import { images } from "../data/images";
 import { Link, useRouter } from "../router";
 import { DemoLink } from "./DemoBooking";
@@ -12,6 +13,7 @@ export const NAV_LINKS: [label: string, path: string][] = [
   ["Kids", "/training/kids"],
   ["Personal Training", "/training/personal-training"],
   ["Freestyle & Parkour", "/training/freestyle-parkour"],
+  [ONLINE.shortName, ONLINE.path],
   ["About", "/about"],
   ["Blog", "/blog"],
   ["Contact", "/contact"],
@@ -254,8 +256,10 @@ export const Navbar = () => {
   const [open, setOpen] = useState(false);
   const [programsOpen, setProgramsOpen] = useState(false);
   const current = (to: string) => (path === to ? ("page" as const) : undefined);
-  const programs = NAV_LINKS.filter(([, to]) => to.startsWith("/training/"));
-  const others = NAV_LINKS.filter(([, to]) => !to.startsWith("/training/"));
+  // Programs = the /training/ pages plus online group classes
+  const isProgram = (to: string) => to.startsWith("/training/") || to === ONLINE.path;
+  const programs = NAV_LINKS.filter(([, to]) => isProgram(to));
+  const others = NAV_LINKS.filter(([, to]) => !isProgram(to));
 
   // Close menus on navigation (state reset during render, no effect needed)
   const [lastPath, setLastPath] = useState(path);
@@ -305,7 +309,7 @@ export const Navbar = () => {
                 type="button"
                 aria-expanded={programsOpen}
                 aria-controls="programs-menu"
-                aria-current={path.startsWith("/training/") ? "page" : undefined}
+                aria-current={isProgram(path) ? "page" : undefined}
                 onClick={() => setProgramsOpen((o) => !o)}
               >
                 Programs <ChevronDown size={15} aria-hidden="true" />

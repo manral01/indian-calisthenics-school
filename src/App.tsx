@@ -22,6 +22,7 @@ import {
   FounderPage,
   Home,
   NotFoundPage,
+  OnlinePage,
   TrainingPage,
 } from "./pages/registry";
 import { DemoProvider } from "./components/DemoBooking";
@@ -65,6 +66,8 @@ const Page = () => {
       return <BlogPage />;
     case "post":
       return <BlogPostPage post={blogPosts.find((p) => p.slug === page.slug)!} />;
+    case "online":
+      return <OnlinePage />;
     case "course":
       return <CoursePage />;
     case "login":

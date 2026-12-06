@@ -32,6 +32,7 @@ export const FounderPage = lazyPage(() => import("./FounderPage").then((m) => m.
 export const ContactPage = lazyPage(() => import("./ContactPage").then((m) => m.ContactPage));
 export const BlogPage = lazyPage(() => import("./BlogPage").then((m) => m.BlogPage));
 export const BlogPostPage = lazyPage(() => import("./BlogPage").then((m) => m.BlogPostPage));
+export const OnlinePage = lazyPage(() => import("./OnlinePage").then((m) => m.OnlinePage));
 export const CoursePage = lazyPage(() => import("./CoursePage").then((m) => m.CoursePage));
 export const LoginPage = lazyPage(() => import("./LoginPage").then((m) => m.LoginPage));
 export const LearnPage = lazyPage(() => import("./LearnPage").then((m) => m.LearnPage));
@@ -56,6 +57,8 @@ export function preloadPage(path: string): Promise<void> {
               ? BlogPage
               : kind === "post"
                 ? BlogPostPage
+                : kind === "online"
+                  ? OnlinePage
                 : kind === "course"
                   ? CoursePage
                   : kind === "login"
