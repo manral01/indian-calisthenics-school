@@ -1,4 +1,5 @@
 import styled, { keyframes } from "styled-components";
+import type { MouseEvent } from "react";
 import { ArrowRight, ChevronDown, Mail, MapPin } from "lucide-react";
 import { Link } from "../router";
 import { DemoLink } from "./DemoBooking";
@@ -207,6 +208,15 @@ const ScrollCue = styled.a`
   }
 `;
 
+// Scroll to the training options without adding "#training" to the address,
+// so refreshing the page still starts at the top.
+const goToTraining = (e: MouseEvent<HTMLAnchorElement>) => {
+  const el = document.getElementById("training");
+  if (!el) return;
+  e.preventDefault();
+  el.scrollIntoView({ behavior: "smooth" });
+};
+
 const InstagramIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
     <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
@@ -243,7 +253,7 @@ export const Hero = () => (
         </span>
       </Chips>
       <Ctas>
-        <Cta href="#training">
+        <Cta href="#training" onClick={goToTraining}>
           Choose your training <ArrowRight size={20} />
         </Cta>
         <Cta2>Book a free demo</Cta2>
@@ -261,7 +271,7 @@ export const Hero = () => (
       </Socials>
     </Content>
 
-    <ScrollCue href="#training" aria-label="Scroll down">
+    <ScrollCue href="#training" onClick={goToTraining} aria-label="Scroll down">
       <ChevronDown size={28} />
     </ScrollCue>
   </HeroSection>

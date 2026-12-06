@@ -9,6 +9,11 @@ import "./index.css";
 // store them and clean the URL before the router reads it.
 captureOAuthRedirect();
 
+// Always open a page at the top on refresh (don't restore the old scroll
+// position). Links with a #section still jump to that section.
+if ("scrollRestoration" in window.history) window.history.scrollRestoration = "manual";
+window.scrollTo(0, 0);
+
 const root = document.getElementById("root")!;
 const app = (
   <StrictMode>
