@@ -8,7 +8,7 @@ export const ONLINE = {
   shortName: "Online Group Training",
   freeDemos: 3,
   whatsappText:
-    "Hi, I'd like to book my 3 free demo sessions for ICS Online Group Training.",
+    "Hi, I'd like to book my 3 free demo sessions for the 40-minute online bodyweight workout.",
 };
 
 export const sessionParts = [
@@ -28,7 +28,7 @@ export const quickFacts = [
   ["40 min", "per session"],
   ["Mon–Fri", "5 days a week"],
   ["AM & PM", "morning and evening batches"],
-  ["Home", "no gym needed"],
+  ["Beginner", "friendly, no experience needed"],
 ] as const;
 
 export const howItWorks = [

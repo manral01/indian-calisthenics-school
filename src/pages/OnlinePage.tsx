@@ -637,7 +637,7 @@ export const OnlinePage = () => {
       <PageSection $alt>
         <Container style={{ maxWidth: 820 }}>
           <CtaBox>
-            <H2>Try {ONLINE.freeDemos} classes free</H2>
+            <H2>Take the 40-minute challenge: {ONLINE.freeDemos} classes free</H2>
             <Lead>Message us on WhatsApp and we'll send you the class link.</Lead>
             <FreeDemoButton from="online_page" />
           </CtaBox>
