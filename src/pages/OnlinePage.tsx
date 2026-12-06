@@ -8,6 +8,7 @@ import {
   ONLINE,
   equipment,
   howItWorks,
+  whoItsFor,
   onlineFaqs,
   onlinePlans,
   progression,
@@ -407,11 +408,11 @@ export const OnlinePage = () => {
           { name: "Home", path: "/" },
           { name: ONLINE.shortName, path: ONLINE.path },
         ]}
-        eyebrow="Live online classes"
-        title="ICS Online Group Training"
+        eyebrow="ICS Online Group Training · Live"
+        title="The 40-Minute Military Bodyweight Workout"
         intro={[
-          "Live 40-minute calisthenics classes from home, Monday to Friday. Morning and evening batches, built for people with busy office days.",
-          "A real coach leads every class, checks your form on camera and helps you get stronger week by week. No gym, no travel.",
+          "A disciplined, military-style bodyweight workout (calisthenics) you do live from home. 40 minutes, Monday to Friday, morning and evening batches.",
+          "Made for busy office workers and founders who can't get to a gym. Total beginners welcome: a real coach leads every class and checks your form on camera.",
         ]}
       >
         <FreeBadge>
@@ -427,6 +428,18 @@ export const OnlinePage = () => {
           ))}
         </Facts>
       </PageHeader>
+
+      <PageSection>
+        <Container style={{ maxWidth: 820 }}>
+          <Eyebrow>Who it's for</Eyebrow>
+          <H2>No time? No gym? No experience? Perfect.</H2>
+          <Bullets>
+            {whoItsFor.map((w) => (
+              <li key={w}>{w}</li>
+            ))}
+          </Bullets>
+        </Container>
+      </PageSection>
 
       <PageSection $alt>
         <Container>

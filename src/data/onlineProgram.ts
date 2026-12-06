@@ -17,6 +17,13 @@ export const sessionParts = [
   { label: "Cool-down", minutes: 5, note: "Stretching and slow breathing to recover" },
 ];
 
+export const whoItsFor = [
+  "Busy office workers with no time for the gym",
+  "Founders and business owners who can't step out to train",
+  "Total beginners: no fitness experience needed",
+  "Anyone who wants discipline and a fixed daily routine",
+];
+
 export const quickFacts = [
   ["40 min", "per session"],
   ["Mon–Fri", "5 days a week"],
@@ -162,9 +169,9 @@ export interface OnlinePlan {
 }
 
 export const onlinePlans: OnlinePlan[] = [
-  { id: "monthly", name: "Monthly", price: "₹3,333", per: "/month", note: "20 live sessions a month" },
-  { id: "quarterly", name: "Quarterly", price: "₹8,888", per: "/3 months", note: "Save ₹1,111", popular: true },
-  { id: "half-yearly", name: "Half-yearly", price: "₹16,666", per: "/6 months", note: "Save ₹3,332" },
+  { id: "monthly", name: "Monthly", price: "₹4,444", per: "/month", note: "20 live sessions a month" },
+  { id: "quarterly", name: "Quarterly", price: "₹11,111", per: "/3 months", note: "Save ₹2,221", popular: true },
+  { id: "half-yearly", name: "Half-yearly", price: "₹22,222", per: "/6 months", note: "Save ₹4,442" },
 ];
 
 export const onlineFaqs: FAQItem[] = [
@@ -179,9 +186,14 @@ export const onlineFaqs: FAQItem[] = [
       "No gym is needed. You need a mat, a sturdy chair, a sturdy table and a towel. A pull-up bar is optional: we show table rows and towel rows instead.",
   },
   {
-    question: "I'm a complete beginner. Can I join?",
+    question: "I've never worked out before. Is this for me?",
     answer:
-      "Yes. Every exercise has a beginner and an intermediate version, and the coach tells you which one to pick.",
+      "Yes. The workout is military-style in discipline, not in difficulty. It's built for total beginners: every exercise has an easy version, and the coach tells you which one to pick.",
+  },
+  {
+    question: "Is this calisthenics?",
+    answer:
+      "Yes. It's bodyweight training, which is what calisthenics means: push-ups, squats, rows, planks and more, using only your body. No machines, no weights.",
   },
   {
     question: "How do the free demo sessions work?",

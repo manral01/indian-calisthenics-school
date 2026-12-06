@@ -88,9 +88,9 @@ export const routes: RouteMeta[] = [
   }),
   {
     path: ONLINE.path,
-    title: "Online Calisthenics Group Classes | ICS Online Group Training",
+    title: "40-Minute Military Bodyweight Workout Online | ICS",
     description:
-      "Live 40-minute online calisthenics group classes from home, Monday to Friday, morning and evening. Warm-up, workout and cool-down. First 3 sessions free.",
+      "Live 40-minute military-style bodyweight (calisthenics) workout from home, Mon–Fri, morning and evening. For busy office workers and founders. Beginners welcome. 3 free sessions.",
     page: { kind: "online" },
     breadcrumbs: [home, { name: ONLINE.shortName, path: ONLINE.path }],
     schema: withCrumbs([home, { name: ONLINE.shortName, path: ONLINE.path }], [
