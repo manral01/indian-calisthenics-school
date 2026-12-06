@@ -24,7 +24,7 @@ const Tag = styled.p`
 const H = styled.h2`
   font-size: clamp(2rem, 5vw, 3.2rem);
   font-weight: 800;
-  color: white;
+  color: #111111;
 `;
 
 // Text must stay identical to the FAQPage schema; both read faqData.

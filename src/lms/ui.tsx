@@ -79,7 +79,7 @@ export const Input = styled.input`
   padding: 0 16px;
   border-radius: ${({ theme }) => theme.radius.md};
   border: 1px solid ${({ theme }) => theme.colors.border};
-  background: #0f0f0f;
+  background: #F6F5F2;
   color: ${({ theme }) => theme.colors.ink};
   font: inherit;
   font-size: 1rem; /* 16px+ stops iPhone zooming in */
@@ -92,7 +92,7 @@ export const Input = styled.input`
 const Track = styled.div`
   height: 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(17, 17, 17, 0.08);
   overflow: hidden;
   span {
     display: block;
@@ -174,7 +174,7 @@ const LessonRow = styled.li<{ $current?: boolean }>`
     background: ${({ $current }) => ($current ? "rgba(255,106,0,0.12)" : "transparent")};
   }
   a:hover {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(17, 17, 17, 0.05);
   }
   > div {
     color: ${({ theme }) => theme.colors.muted};

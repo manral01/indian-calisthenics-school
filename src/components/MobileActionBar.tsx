@@ -15,9 +15,9 @@ const Bar = styled.nav`
   display: flex;
   gap: 8px;
   padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
-  background: rgba(10, 10, 10, 0.92);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(14px);
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(17, 17, 17, 0.1);
   @media (min-width: ${({ theme }) => theme.breakpoints.mobile}) {
     display: none;
   }
@@ -41,9 +41,9 @@ const Action = styled.a<{ $primary?: boolean }>`
   border-radius: ${({ theme }) => theme.radius.pill};
   font-size: 0.9rem;
   font-weight: 700;
-  background: ${({ $primary, theme }) => ($primary ? theme.gradients.fire : "rgba(255,255,255,.07)")};
-  color: ${({ $primary, theme }) => ($primary ? theme.colors.onAccent : "white")};
-  border: 1px solid ${({ $primary }) => ($primary ? "transparent" : "rgba(255,255,255,.14)")};
+  background: ${({ $primary, theme }) => ($primary ? theme.gradients.fire : "rgba(17, 17, 17, 0.07)")};
+  color: ${({ $primary, theme }) => ($primary ? theme.colors.onAccent : "#111111")};
+  border: 1px solid ${({ $primary }) => ($primary ? "transparent" : "rgba(17, 17, 17, 0.14)")};
 `;
 
 export const MobileActionBar = () => {

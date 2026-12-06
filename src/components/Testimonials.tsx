@@ -42,7 +42,7 @@ const Tag = styled.p`
 const H = styled.h2`
   font-size: clamp(2.2rem, 5vw, 3.6rem);
   font-weight: 800;
-  color: white;
+  color: #111111;
   span {
     color: ${({ theme }) => theme.colors.accent};
   }
@@ -72,14 +72,14 @@ const Card = styled.figure`
   scroll-snap-align: start;
   padding: 20px;
   border-radius: ${({ theme }) => theme.radius.lg};
-  background: #141414;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #F6F5F2;
+  border: 1px solid rgba(17, 17, 17, 0.08);
   display: flex;
   flex-direction: column;
   gap: 12px;
   blockquote {
     margin: 0;
-    color: rgba(255, 255, 255, 0.78);
+    color: rgba(17, 17, 17, 0.78);
     line-height: 1.6;
     font-size: 0.92rem;
     display: -webkit-box;
@@ -93,7 +93,7 @@ const Card = styled.figure`
     color: ${({ theme }) => theme.colors.muted};
     a,
     strong {
-      color: white;
+      color: #111111;
       font-weight: 700;
     }
   }

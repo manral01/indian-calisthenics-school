@@ -45,7 +45,7 @@ const pointFade = keyframes`
 const Points = styled.div`
   position: relative;
   height: 76px;
-  border-block: 1px solid rgba(255, 255, 255, 0.08);
+  border-block: 1px solid rgba(17, 17, 17, 0.08);
   background: ${({ theme }) => theme.colors.background};
   overflow: hidden;
   span {
@@ -58,7 +58,7 @@ const Points = styled.div`
     gap: 16px;
     font-size: clamp(1.6rem, 6vw, 2.2rem);
     letter-spacing: 0.2em;
-    color: rgba(255, 255, 255, 0.9);
+    color: rgba(17, 17, 17, 0.9);
     opacity: 0;
     animation: ${pointFade} ${SKILLS.length * POINT_SECONDS}s linear infinite both;
   }
@@ -123,7 +123,7 @@ const Ribbon = styled.div`
 const PlanTitle = styled.h2`
   ${condensed};
   text-align: center;
-  color: white;
+  color: #111111;
   line-height: 0.9;
   margin-bottom: 40px;
   > span:first-child {
@@ -133,7 +133,7 @@ const PlanTitle = styled.h2`
   > span:last-child {
     display: block;
     font-size: clamp(1.8rem, 8vw, 3rem);
-    color: white;
+    color: #111111;
   }
 `;
 const IntroText = styled.p`
@@ -142,7 +142,7 @@ const IntroText = styled.p`
   text-align: center;
   font-size: 1.05rem;
   line-height: 1.75;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(17, 17, 17, 0.78);
 `;
 
 export const PlansTimings = () => (
@@ -306,7 +306,7 @@ const Toggle = styled.div`
     min-height: 64px;
     border-radius: 999px;
     background: none;
-    color: rgba(255, 255, 255, 0.7);
+    color: rgba(17, 17, 17, 0.7);
     transition: background 0.25s, color 0.25s;
   }
   button strong {
@@ -358,12 +358,12 @@ const OptionCard = styled(Link)<{ $featured?: boolean }>`
     margin: 10px 0 8px;
     font-size: 2rem;
     line-height: 1;
-    color: white;
+    color: #111111;
   }
   > p {
     font-size: 0.93rem;
     line-height: 1.6;
-    color: rgba(255, 255, 255, 0.75);
+    color: rgba(17, 17, 17, 0.75);
   }
   ul {
     display: grid;
@@ -377,7 +377,7 @@ const OptionCard = styled(Link)<{ $featured?: boolean }>`
     align-items: center;
     gap: 10px;
     font-size: 0.9rem;
-    color: rgba(255, 255, 255, 0.88);
+    color: rgba(17, 17, 17, 0.88);
   }
   li::before {
     content: "";
@@ -394,12 +394,12 @@ const OptionCard = styled(Link)<{ $featured?: boolean }>`
     justify-content: space-between;
     gap: 12px;
     padding-top: 16px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid rgba(17, 17, 17, 0.08);
   }
   .price {
     font-weight: 800;
     font-size: 1.05rem;
-    color: white;
+    color: #111111;
   }
   .go {
     display: inline-flex;
@@ -415,7 +415,7 @@ const Where = styled.p`
   text-align: center;
   margin: -12px 0 28px;
   font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(17, 17, 17, 0.6);
 `;
 
 const OptionCards = ({ items }: { items: Option[] }) => (
@@ -517,14 +517,14 @@ const DemoCard = styled(DemoLink)`
     margin-top: 16px;
     font-size: clamp(2.4rem, 10vw, 3.75rem);
     line-height: 1;
-    color: white;
+    color: #111111;
   }
   p {
     max-width: 44rem;
     margin: 18px auto 0;
     font-size: 1rem;
     line-height: 1.65;
-    color: rgba(255, 255, 255, 0.78);
+    color: rgba(17, 17, 17, 0.78);
   }
   p b {
     color: ${({ theme }) => theme.colors.accent};
@@ -653,7 +653,7 @@ const ReviewCard = styled.figure`
     margin: 16px 0 18px;
     font-size: 0.93rem;
     line-height: 1.7;
-    color: rgba(255, 255, 255, 0.82);
+    color: rgba(17, 17, 17, 0.82);
     display: -webkit-box;
     -webkit-line-clamp: 6;
     -webkit-box-orient: vertical;
@@ -664,7 +664,7 @@ const ReviewCard = styled.figure`
     align-items: center;
     gap: 12px;
     padding-top: 16px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid rgba(17, 17, 17, 0.1);
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.14em;
@@ -694,7 +694,7 @@ const ArrowBtn = styled.button`
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  color: white;
+  color: #111111;
   @media (min-width: ${({ theme }) => theme.breakpoints.mobile}) {
     display: grid;
   }
@@ -851,7 +851,7 @@ const Facts = styled.dl`
   dd {
     margin: 6px 0 0;
     line-height: 1.6;
-    color: rgba(255, 255, 255, 0.85);
+    color: rgba(17, 17, 17, 0.85);
   }
   @media (min-width: ${({ theme }) => theme.breakpoints.mobile}) {
     grid-template-columns: 1fr 1fr;

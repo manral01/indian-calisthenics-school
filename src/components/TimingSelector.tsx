@@ -49,17 +49,17 @@ const SlotButton = styled.button<{ $active: boolean }>`
   cursor: pointer;
   transition: all 0.2s ease;
   background: ${({ $active, theme }) =>
-    $active ? theme.gradients.fire : "rgba(255, 255, 255, 0.05)"};
-  color: ${({ $active, theme }) => ($active ? theme.colors.onAccent : "rgba(255, 255, 255, 0.7)")};
+    $active ? theme.gradients.fire : "rgba(17, 17, 17, 0.05)"};
+  color: ${({ $active, theme }) => ($active ? theme.colors.onAccent : "rgba(17, 17, 17, 0.7)")};
   border: 1px solid
     ${({ $active, theme }) =>
-      $active ? theme.colors.orange : "rgba(255, 255, 255, 0.10)"};
+      $active ? theme.colors.orange : "rgba(17, 17, 17, 0.10)"};
   box-shadow: ${({ $active, theme }) =>
     $active ? theme.shadows.glow : "none"};
 
   &:hover {
     background: ${({ $active, theme }) =>
-      $active ? theme.gradients.fire : "rgba(255, 255, 255, 0.1)"};
+      $active ? theme.gradients.fire : "rgba(17, 17, 17, 0.1)"};
     border-color: ${({ theme }) => theme.colors.orange};
     color: ${({ $active, theme }) => ($active ? theme.colors.onAccent : "#ffffff")};
     transform: translateY(-2px);

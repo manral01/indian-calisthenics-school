@@ -25,7 +25,7 @@ const Section = styled.section`
   position: relative;
   overflow: hidden;
   background: transparent;
-  color: white;
+  color: #111111;
   &:before,
   &:after {
     content: "";
@@ -74,7 +74,7 @@ const Tag = styled.div`
 const H = styled.h2`
   font-size: clamp(2.2rem, 5vw, 3.6rem);
   font-weight: 800;
-  color: white;
+  color: #111111;
   span {
     background: ${({ theme }) => theme.gradients.fire};
     -webkit-background-clip: text;
@@ -106,8 +106,8 @@ const Tile = styled(motion.button)`
   padding: 0;
   overflow: hidden;
   border-radius: ${({ theme }) => theme.radius.md};
-  background: #141414;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #F6F5F2;
+  border: 1px solid rgba(17, 17, 17, 0.08);
   box-shadow: 0 20px 42px rgba(0, 0, 0, 0.5);
   cursor: pointer;
   &::after {
@@ -153,7 +153,7 @@ const Close = styled.button`
   position: fixed;
   top: 24px;
   right: 24px;
-  color: white;
+  color: #111111;
   background: rgba(255, 106, 0, 0.25);
   border: 1px solid rgba(255, 106, 0, 0.4);
   width: 45px;

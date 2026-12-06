@@ -21,7 +21,7 @@ export const Container = styled.div`
 
 export const PageSection = styled.section<{ $alt?: boolean }>`
   padding: 56px 0;
-  background: ${({ $alt }) => ($alt ? "#0F0F0F" : "transparent")};
+  background: ${({ $alt }) => ($alt ? "#F6F5F2" : "transparent")};
   @media (min-width: ${({ theme }) => theme.breakpoints.mobile}) {
     padding: 80px 0;
   }

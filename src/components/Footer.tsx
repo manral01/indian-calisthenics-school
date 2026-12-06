@@ -11,9 +11,9 @@ import { NAV_LINKS, STAFF_LOGIN_URL } from "./Navbar";
 
 const Foot = styled.footer`
   padding: 56px 16px 24px;
-  color: white;
-  background: #0A0A0A;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #111111;
+  background: #F6F5F2;
+  border-top: 1px solid rgba(17, 17, 17, 0.08);
 `;
 const Wrap = styled.div`
   max-width: 1180px;
@@ -57,7 +57,7 @@ const Col = styled.div`
   a,
   p,
   address {
-    color: rgba(255, 255, 255, 0.6);
+    color: rgba(17, 17, 17, 0.6);
     font-size: 0.9rem;
     font-style: normal;
     line-height: 1.6;
@@ -82,8 +82,8 @@ const Line = styled.p`
 `;
 const Bottom = styled.div`
   padding-top: 22px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.4);
+  border-top: 1px solid rgba(17, 17, 17, 0.08);
+  color: rgba(17, 17, 17, 0.4);
   font-size: 0.78rem;
 `;
 

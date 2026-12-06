@@ -31,10 +31,10 @@ const Card = styled(motion.div)<{ $active: boolean }>`
   padding: 24px;
   border-radius: ${({ theme }) => theme.radius.lg};
   background: ${({ $active }) =>
-    $active ? "rgba(255, 106, 0, 0.08)" : "#141414"};
+    $active ? "rgba(255, 106, 0, 0.08)" : "#F6F5F2"};
   border: 2px solid
     ${({ $active, theme }) =>
-      $active ? theme.colors.orange : "rgba(255, 255, 255, 0.08)"};
+      $active ? theme.colors.orange : "rgba(17, 17, 17, 0.08)"};
   box-shadow: ${({ $active, theme }) =>
     $active ? theme.shadows.glow : theme.shadows.card};
   cursor: pointer;
@@ -67,7 +67,7 @@ const Badge = styled.div`
 const DurationTitle = styled.h4`
   font-size: 1.2rem;
   font-weight: 800;
-  color: white;
+  color: #111111;
   margin-bottom: 6px;
 `;
 
