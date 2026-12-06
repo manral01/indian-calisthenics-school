@@ -266,7 +266,7 @@ export const blogPosts: BlogPost[] = [
     datePublished: "2026-10-29",
     dateModified: "2026-10-29",
     image: images.straddle,
-    program: { path: "/training/freestyle-parkour", name: "Freestyle & parkour training" },
+    program: { path: "/training/calisthenics", name: "Calisthenics training" },
     body: [
       {
         p: "Most people picture calisthenics as strength work: pull-ups, dips, static holds like the planche or front lever. Freestyle calisthenics and parkour are its more dynamic, creative side, where the goal is to move with flow, momentum and style.",
@@ -299,7 +299,7 @@ export const blogPosts: BlogPost[] = [
       },
       { h2: "Try it in Hyderabad" },
       {
-        p: "Indian Calisthenics School coaches [freestyle calisthenics and parkour in Madhapur, Hyderabad](/training/freestyle-parkour), starting from the fundamentals. If you're completely new, our [calisthenics batches](/training/calisthenics) are a great way to build the base first.",
+        p: "Indian Calisthenics School coaches [freestyle calisthenics and parkour in Madhapur, Hyderabad](/training/calisthenics) as part of its calisthenics training, starting from the fundamentals. If you're completely new, our [calisthenics batches](/training/calisthenics) are a great way to build the base first.",
       },
     ],
   },

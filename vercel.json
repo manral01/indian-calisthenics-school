@@ -12,6 +12,11 @@
       ],
       "destination": "https://www.indiancalisthenicsschool.com/:path*",
       "statusCode": 301
+    },
+    {
+      "source": "/training/freestyle-parkour",
+      "destination": "/training/calisthenics",
+      "permanent": true
     }
   ],
   "headers": [

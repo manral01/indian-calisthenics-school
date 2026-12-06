@@ -9,6 +9,7 @@ import { GlanceFacts } from "./QuickFacts";
 import { PricingSelector } from "./PricingSelector";
 import { BookingModal, type BookingContext } from "./BookingModal";
 import { Link } from "../router";
+import { KidsBrandPage } from "../pages/KidsBrandPage";
 import {
   Bullets,
   ButtonLink,
@@ -262,7 +263,15 @@ const Schedule = ({ config }: { config: TrainingProgramConfig }) => {
 };
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
-export const TrainingPage = ({ slug }: Props) => {
+// The Mighty Tribe (kids) has its own brand-style page; the rest share one layout.
+export const TrainingPage = ({ slug }: Props) =>
+  slug === "kids" ? (
+    <KidsBrandPage schedule={<Schedule config={trainingPrograms.kids} />} />
+  ) : (
+    <ProgramPage slug={slug} />
+  );
+
+const ProgramPage = ({ slug }: Props) => {
   const page = programPages[slug];
   const config = page.schedule ? trainingPrograms[page.schedule] : null;
   const [ptBooking, setPtBooking] = useState(false);
