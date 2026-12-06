@@ -23,33 +23,44 @@ export const NAV_LINKS: [label: string, path: string][] = [
 /** Staff/trainer login for the CalisthenicsHQ attendance app (separate site). */
 export const STAFF_LOGIN_URL = "https://staff.indiancalisthenicsschool.com";
 
+// Solid white top bar: nothing on the page shows through it while scrolling.
 const Header = styled.header`
   position: fixed;
-  top: 12px;
-  left: 12px;
-  right: 12px;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 100;
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  pointer-events: none;
+  padding: 8px 12px;
+  background: #ffffff;
+  border-bottom: 1px solid rgba(17, 17, 17, 0.08);
+  /* Phones: name box centred, menu button on the right */
   @media (max-width: 767px) {
-    min-height: 48px;
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr) 48px;
+    gap: 8px;
+    min-height: 64px;
+    > a:first-child {
+      grid-column: 2;
+      justify-self: center;
+    }
+    > div:last-child {
+      grid-column: 3;
+      justify-self: end;
+    }
   }
   @media (min-width: ${({ theme }) => theme.breakpoints.sm}) {
-    top: 16px;
-    left: 16px;
-    right: 16px;
+    padding: 10px 16px;
   }
 `;
 const Pill = styled.div`
   pointer-events: auto;
   border: 1px solid rgba(17, 17, 17, 0.12);
   border-radius: ${({ theme }) => theme.radius.pill};
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(16px);
-  box-shadow: 0 8px 28px rgba(17, 17, 17, 0.10);
+  background: #ffffff;
 `;
 const Brand = styled(Link)`
   pointer-events: auto;
@@ -59,18 +70,16 @@ const Brand = styled(Link)`
   flex: 0 1 auto;
   width: max-content;
   max-width: 100%;
-  gap: 8px;
-  padding: 6px 14px 6px 6px;
+  gap: 7px;
+  padding: 5px 12px 5px 5px;
   border: 1px solid rgba(17, 17, 17, 0.12);
   border-radius: ${({ theme }) => theme.radius.pill};
-  background: rgba(255, 255, 255, 0.85);
-  backdrop-filter: blur(16px);
-  box-shadow: 0 6px 20px rgba(17, 17, 17, 0.08);
+  background: #ffffff;
   color: #111111;
   img {
-    width: 32px;
-    height: 32px;
-    flex: 0 0 32px;
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
     border-radius: 50%;
     object-fit: cover;
     border: 1px solid rgba(255, 106, 0, 0.5);
@@ -87,7 +96,7 @@ const Brand = styled(Link)`
 `;
 const Name = styled.span`
   /* Full name always visible ("Indian Calisthenics School"), shrinks on small phones */
-  font-size: clamp(0.72rem, 3.6vw, 0.88rem);
+  font-size: clamp(10px, calc((100vw - 200px) / 13), 14px);
   font-weight: 700;
   white-space: nowrap;
   @media (min-width: ${({ theme }) => theme.breakpoints.sm}) {
@@ -197,7 +206,7 @@ const MenuButton = styled.button`
   border-radius: 50%;
   color: #111111;
   border: 1px solid rgba(17, 17, 17, 0.12);
-  background: rgba(255, 255, 255, 0.78);
+  background: #ffffff;
   backdrop-filter: blur(16px);
   @media (min-width: ${({ theme }) => theme.breakpoints.mobile}) {
     display: none;
