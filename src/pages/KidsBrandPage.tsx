@@ -7,15 +7,15 @@ import { ArrowRight, MessageCircle } from "lucide-react";
 import { programPages } from "../data/programPages";
 import { whatsappLink } from "../data/business";
 import { GlanceFacts } from "../components/QuickFacts";
-import { Breadcrumbs, Bullets, Container, FaqList, H2, Img, Lead, PageSection } from "../components/ui";
+import { Breadcrumbs, Bullets, Container, FaqList, H2, Lead, PageSection } from "../components/ui";
 import { Ember, condensed, emberButton, glass } from "../components/home/kit";
 import { Link } from "../router";
-import { trackEvent } from "../analytics";
 
 const page = programPages.kids;
 
 // Real class photos (enhanced, in /public/tmt)
 const PHOTOS = [
+  { src: "/tmt-handstand-coaching.webp", w: 1400, h: 2100, alt: "A coach spotting a handstand while kids watch at The Mighty Tribe" },
   { src: "/tmt/tmt-pushup-line.webp", w: 1320, h: 1368, alt: "Kids smiling in a push-up line at The Mighty Tribe" },
   { src: "/tmt/tmt-coach-spot.webp", w: 1126, h: 1600, alt: "Coach helping a child into a pike position" },
   { src: "/tmt/tmt-balance-game.webp", w: 1208, h: 1600, alt: "Kids playing a single-leg balance game" },
@@ -117,7 +117,6 @@ const Chips = styled.div`
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  margin-bottom: 28px;
   span {
     ${glass};
     padding: 7px 14px;
@@ -158,23 +157,6 @@ const Secondary = styled.a`
   font-size: 0.9rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-`;
-const HeroPhoto = styled.div`
-  max-width: 980px;
-  margin: 40px auto 0;
-  border-radius: 28px;
-  overflow: hidden;
-  aspect-ratio: 16 / 10;
-  box-shadow: 0 30px 70px -30px rgba(17, 17, 17, 0.35);
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 35%;
-  }
-  @media (max-width: 639px) {
-    aspect-ratio: 4 / 5;
-  }
 `;
 
 // ─── Mix: 40 / 40 / 20 ───────────────────────────────────────────────────────
@@ -400,29 +382,6 @@ export const KidsBrandPage = ({ schedule }: { schedule: ReactNode }) => {
           <span>Certificates every level</span>
           <span>Madhapur, Hyderabad</span>
         </Chips>
-        <Ctas>
-          <Primary
-            href={dm.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackEvent("whatsapp_click", { from: "tmt_instagram" })}
-          >
-            <InstagramIcon /> DM {dm.handle}
-          </Primary>
-          {wa && (
-            <Secondary
-              href={wa}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackEvent("whatsapp_click", { from: "tmt_page" })}
-            >
-              <MessageCircle size={18} /> WhatsApp us
-            </Secondary>
-          )}
-        </Ctas>
-        <HeroPhoto>
-          <Img image={page.image} priority sizes="(min-width: 1000px) 980px, 100vw" />
-        </HeroPhoto>
       </Hero>
 
       <PageSection $alt>
