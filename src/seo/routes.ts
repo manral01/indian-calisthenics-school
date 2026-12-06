@@ -5,6 +5,7 @@ import { blogPosts } from "../data/blogPosts";
 import { faqData } from "../data/faq";
 import { COURSE } from "../data/course";
 import { courseFaqs } from "../data/courseFaq";
+import { ONLINE, onlineFaqs } from "../data/onlineProgram";
 import { OG_IMAGE, type SiteImage } from "../data/images";
 import {
   articleSchema,
@@ -27,6 +28,7 @@ export type PageKind =
   | { kind: "blog" }
   | { kind: "post"; slug: string }
   | { kind: "course" }
+  | { kind: "online" }
   | { kind: "login" }
   | { kind: "learn" }
   | { kind: "manual" }
@@ -84,6 +86,18 @@ export const routes: RouteMeta[] = [
       lastmod: SITE_UPDATED,
     };
   }),
+  {
+    path: ONLINE.path,
+    title: "40-Minute Military Bodyweight Workout Online | ICS",
+    description:
+      "Live 40-minute military-style bodyweight (calisthenics) workout from home, Mon–Fri, morning and evening. For busy office workers and founders. Beginners welcome. 3 free sessions.",
+    page: { kind: "online" },
+    breadcrumbs: [home, { name: ONLINE.shortName, path: ONLINE.path }],
+    schema: withCrumbs([home, { name: ONLINE.shortName, path: ONLINE.path }], [
+      faqSchema(onlineFaqs),
+    ]),
+    lastmod: "2026-12-07",
+  },
   {
     path: "/about",
     title: "About Indian Calisthenics School, Madhapur, Hyderabad",
