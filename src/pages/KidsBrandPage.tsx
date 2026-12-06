@@ -61,6 +61,7 @@ const Logos = styled.div`
   .tmt {
     width: 132px;
     height: 132px;
+    border-radius: 50%;
   }
   .ics {
     width: 84px;
@@ -84,14 +85,6 @@ const Logos = styled.div`
     }
   }
 `;
-const Collab = styled.p`
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: ${({ theme }) => theme.colors.accent};
-  margin-bottom: 10px;
-`;
 const BrandName = styled.h1`
   ${condensed};
   font-size: clamp(3.6rem, 16vw, 7rem);
@@ -103,27 +96,6 @@ const Tagline = styled.p`
   ${condensed};
   font-size: clamp(1.4rem, 5vw, 2rem);
   letter-spacing: 0.08em;
-  margin-bottom: 16px;
-`;
-const HeroText = styled.p`
-  max-width: 40rem;
-  margin: 0 auto 26px;
-  font-size: 1.02rem;
-  line-height: 1.75;
-  color: ${({ theme }) => theme.colors.muted};
-`;
-const Chips = styled.div`
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  span {
-    ${glass};
-    padding: 7px 14px;
-    border-radius: 999px;
-    font-size: 0.8rem;
-    font-weight: 700;
-  }
 `;
 const Ctas = styled.div`
   display: flex;
@@ -365,24 +337,40 @@ export const KidsBrandPage = ({ schedule }: { schedule: ReactNode }) => {
         <Logos>
           <img className="tmt" src={page.logo!.src} alt="The Mighty Tribe logo" width={480} height={480} />
         </Logos>
-        <Collab>In collaboration with Indian Calisthenics School</Collab>
         <BrandName>
           The Mighty <Ember>Tribe</Ember>
         </BrandName>
         <Tagline>
           Kids Calisthenics · Gymnastics · <Ember>Parkour</Ember>
         </Tagline>
-        <HeroText>
-          A kids training brand, in collaboration with Indian Calisthenics School. Kids from age 3 build strength,
-          balance and confidence in three clear levels, with a coach in every class.
-        </HeroText>
-        <Chips>
-          <span>Ages 3+</span>
-          <span>3 levels</span>
-          <span>Certificates every level</span>
-          <span>Madhapur, Hyderabad</span>
-        </Chips>
       </Hero>
+
+      <PageSection style={{ paddingTop: 16 }}>
+        <Container>
+          <Heading>
+            Three Levels, <Ember>One Clear Path</Ember>
+          </Heading>
+          <Sub>{levels.intro}</Sub>
+          <LevelGrid>
+            {levels.items.map((l, i) => (
+              <li key={l.level}>
+                <span className="num" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <span className="tag">{l.level}</span>
+                <h3>{l.name}</h3>
+                <p>{l.goal}</p>
+                <ul>
+                  {l.skills.map((sk) => (
+                    <li key={sk}>{sk}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </LevelGrid>
+          {levels.note && <Note>{levels.note}</Note>}
+        </Container>
+      </PageSection>
 
       <PageSection $alt>
         <Container>
@@ -427,33 +415,6 @@ export const KidsBrandPage = ({ schedule }: { schedule: ReactNode }) => {
               </figure>
             ))}
           </Gallery>
-        </Container>
-      </PageSection>
-
-      <PageSection $alt>
-        <Container>
-          <Heading>
-            Three Levels, <Ember>One Clear Path</Ember>
-          </Heading>
-          <Sub>{levels.intro}</Sub>
-          <LevelGrid>
-            {levels.items.map((l, i) => (
-              <li key={l.level}>
-                <span className="num" aria-hidden="true">
-                  {i + 1}
-                </span>
-                <span className="tag">{l.level}</span>
-                <h3>{l.name}</h3>
-                <p>{l.goal}</p>
-                <ul>
-                  {l.skills.map((sk) => (
-                    <li key={sk}>{sk}</li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </LevelGrid>
-          {levels.note && <Note>{levels.note}</Note>}
         </Container>
       </PageSection>
 
