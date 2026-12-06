@@ -88,9 +88,9 @@ export const routes: RouteMeta[] = [
   }),
   {
     path: ONLINE.path,
-    title: "40-Minute Military Bodyweight Workout Online | ICS",
+    title: "40-Minute Online Bodyweight Workout for Busy People | ICS",
     description:
-      "Live 40-minute military-style bodyweight (calisthenics) workout from home, Mon–Fri, morning and evening. For busy office workers and founders. Beginners welcome. 3 free sessions.",
+      "Live 40-minute military-style bodyweight (calisthenics) classes from home for busy professionals, founders and moms. Beginner friendly, Mon–Fri. 3 free sessions.",
     page: { kind: "online" },
     breadcrumbs: [home, { name: ONLINE.shortName, path: ONLINE.path }],
     schema: withCrumbs([home, { name: ONLINE.shortName, path: ONLINE.path }], [
