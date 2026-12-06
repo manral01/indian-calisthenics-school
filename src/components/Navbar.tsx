@@ -35,7 +35,6 @@ const Header = styled.header`
   gap: 12px;
   pointer-events: none;
   @media (max-width: 767px) {
-    justify-content: flex-end;
     min-height: 48px;
   }
   @media (min-width: ${({ theme }) => theme.breakpoints.sm}) {
@@ -54,43 +53,41 @@ const Pill = styled.div`
 `;
 const Brand = styled(Link)`
   pointer-events: auto;
-  /* Phones: logo + name centred at the top, menu button stays on the right */
-  @media (max-width: 767px) {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    max-width: calc(100% - 116px);
-    gap: 8px !important;
-    padding-right: 12px !important;
-    img {
-      width: 30px !important;
-      height: 30px !important;
-      flex-basis: 30px !important;
-    }
-  }
-  display: flex;
+  /* Box hugs the logo + full name; on phones it sits left, menu button right */
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  min-width: 0;
-  padding: 7px 16px 7px 7px;
+  flex: 0 1 auto;
+  width: max-content;
+  max-width: 100%;
+  gap: 8px;
+  padding: 6px 14px 6px 6px;
   border: 1px solid rgba(17, 17, 17, 0.12);
   border-radius: ${({ theme }) => theme.radius.pill};
-  background: rgba(255, 255, 255, 0.78);
+  background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(16px);
+  box-shadow: 0 6px 20px rgba(17, 17, 17, 0.08);
   color: #111111;
   img {
-    width: 34px;
-    height: 34px;
-    flex: 0 0 34px;
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
     border-radius: 50%;
     object-fit: cover;
     border: 1px solid rgba(255, 106, 0, 0.5);
   }
+  @media (min-width: ${({ theme }) => theme.breakpoints.sm}) {
+    gap: 10px;
+    padding: 7px 18px 7px 7px;
+    img {
+      width: 34px;
+      height: 34px;
+      flex-basis: 34px;
+    }
+  }
 `;
 const Name = styled.span`
   /* Full name always visible ("Indian Calisthenics School"), shrinks on small phones */
-  font-size: clamp(0.7rem, 3.2vw, 0.85rem);
+  font-size: clamp(0.72rem, 3.6vw, 0.88rem);
   font-weight: 700;
   white-space: nowrap;
   @media (min-width: ${({ theme }) => theme.breakpoints.sm}) {
