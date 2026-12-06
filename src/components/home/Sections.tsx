@@ -163,7 +163,7 @@ export const PlansTimings = () => (
       </PlanTitle>
       <IntroText>
         Bodyweight training that builds real strength, mobility and confidence. Coach-led, beginner friendly, and
-        now available online anywhere in the world or in person in Hyderabad.
+        now available online anywhere in the world or in person in Madhapur, Hyderabad.
       </IntroText>
     </Wrap>
   </Section>
@@ -474,7 +474,7 @@ export const ChooseTraining = () => {
             <strong>
               <MapPin size={18} aria-hidden="true" /> Offline
             </strong>
-            <small>At our academy in Hyderabad</small>
+            <small>Madhapur, Hyderabad</small>
           </button>
         </Toggle>
         <div role="tabpanel" id="panel-online" aria-labelledby="tab-online" hidden={mode !== "online"}>
@@ -482,7 +482,7 @@ export const ChooseTraining = () => {
           <OptionCards items={ONLINE_OPTIONS} />
         </div>
         <div role="tabpanel" id="panel-offline" aria-labelledby="tab-offline" hidden={mode !== "offline"}>
-          <Where>Currently in Hyderabad. Rigs, bars, rings and coaches on the floor.</Where>
+          <Where>At our academy in Madhapur, Hyderabad, near Mindspace and HITEC City.</Where>
           <OptionCards items={OFFLINE_OPTIONS} />
         </div>
       </Wrap>

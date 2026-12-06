@@ -234,7 +234,7 @@ export const Hero = () => (
     <Content>
       <Logo src="/logo-512.png" alt="Indian Calisthenics School logo" width={512} height={512} fetchPriority="high" />
       <Title>
-        Calisthenics <Ember>Online Worldwide</Ember> &amp; in <Ember>Hyderabad</Ember>
+        Calisthenics <Ember>Online Worldwide</Ember> &amp; in <Ember>Madhapur, Hyderabad</Ember>
       </Title>
       <Display>
         <span>Master Your Body</span>
@@ -242,7 +242,7 @@ export const Hero = () => (
       </Display>
       <Sub>
         {business.name} coaches complete beginners to advanced athletes. Train live online from anywhere in the
-        world, or in person at our academy in Hyderabad. Group batches,{" "}
+        world, or in person at our academy in Madhapur, Hyderabad. Group batches,{" "}
         <Link to="/training/personal-training">personal training</Link> and{" "}
         <Link to="/training/kids">kids batches</Link>.
       </Sub>
@@ -251,7 +251,7 @@ export const Hero = () => (
           <b>●</b> Online · worldwide
         </span>
         <span>
-          <b>●</b> Offline · Hyderabad
+          <b>●</b> Offline · Madhapur, Hyderabad
         </span>
         <span>
           <b>●</b> Beginner friendly
