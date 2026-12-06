@@ -13,7 +13,16 @@ import { Link } from "../router";
 import { trackEvent } from "../analytics";
 
 const page = programPages.kids;
-const ICS_LOGO = "/logo-512.png";
+
+// Real class photos (enhanced, in /public/tmt)
+const PHOTOS = [
+  { src: "/tmt/tmt-pushup-line.webp", w: 1320, h: 1368, alt: "Kids smiling in a push-up line at The Mighty Tribe" },
+  { src: "/tmt/tmt-coach-spot.webp", w: 1126, h: 1600, alt: "Coach helping a child into a pike position" },
+  { src: "/tmt/tmt-balance-game.webp", w: 1208, h: 1600, alt: "Kids playing a single-leg balance game" },
+  { src: "/tmt/tmt-floor-seated.webp", w: 1200, h: 1600, alt: "Kids doing seated core work on the mats" },
+  { src: "/tmt/tmt-childs-pose.webp", w: 1200, h: 1600, alt: "Kids stretching in child's pose with their coach" },
+  { src: "/tmt/tmt-group-cli.webp", w: 900, h: 1600, alt: "The Mighty Tribe kids and coaches showing peace signs" },
+];
 
 const InstagramIcon = () => (
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -279,26 +288,6 @@ const Note = styled.p`
   line-height: 1.65;
 `;
 
-const TwoCol = styled.div`
-  display: grid;
-  gap: 36px;
-  align-items: center;
-  @media (min-width: ${({ theme }) => theme.breakpoints.mobile}) {
-    grid-template-columns: 1fr 1fr;
-    gap: 56px;
-  }
-`;
-const Photos = styled.div`
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  img {
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-    border-radius: 20px;
-  }
-`;
 const ReadMore = styled(Link)`
   display: inline-flex;
   align-items: center;
@@ -321,12 +310,56 @@ const Sub = styled(Lead)`
   margin: 0 auto 30px;
 `;
 const CtaBand = styled.div`
-  ${glass};
-  padding: 40px 24px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 56px 24px;
   border-radius: 32px;
   text-align: center;
-  background: ${({ theme }) => theme.gradients.dark};
   border: 1px solid rgba(255, 106, 0, 0.3);
+  background: #fff;
+  /* Faded class photo behind the call to action */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background: url("/tmt/tmt-pushup-line.webp") center 40% / cover no-repeat;
+    opacity: 0.22;
+  }
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(70% 70% at 50% 50%, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.55));
+  }
+`;
+const Gallery = styled.div`
+  columns: 2;
+  column-gap: 12px;
+  @media (min-width: ${({ theme }) => theme.breakpoints.mobile}) {
+    columns: 3;
+    column-gap: 16px;
+  }
+  figure {
+    margin: 0 0 12px;
+    break-inside: avoid;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 16px 40px -24px rgba(17, 17, 17, 0.35);
+    @media (min-width: ${({ theme }) => theme.breakpoints.mobile}) {
+      margin-bottom: 16px;
+    }
+  }
+  img {
+    width: 100%;
+    height: auto;
+    transition: transform 0.6s ease;
+  }
+  figure:hover img {
+    transform: scale(1.04);
+  }
 `;
 
 const mix = page.highlights.slice(0, 3).map((h) => {
@@ -349,12 +382,8 @@ export const KidsBrandPage = ({ schedule }: { schedule: ReactNode }) => {
         />
         <Logos>
           <img className="tmt" src={page.logo!.src} alt="The Mighty Tribe logo" width={480} height={480} />
-          <span className="x" aria-hidden="true">
-            ×
-          </span>
-          <img className="ics" src={ICS_LOGO} alt="Indian Calisthenics School logo" width={512} height={512} />
         </Logos>
-        <Collab>The Mighty Tribe × Indian Calisthenics School</Collab>
+        <Collab>In collaboration with Indian Calisthenics School</Collab>
         <BrandName>
           The Mighty <Ember>Tribe</Ember>
         </BrandName>
@@ -429,6 +458,22 @@ export const KidsBrandPage = ({ schedule }: { schedule: ReactNode }) => {
       <PageSection>
         <Container>
           <Heading>
+            Life at <Ember>The Tribe</Ember>
+          </Heading>
+          <Sub>Real classes, real kids. Strength, play and a lot of smiles.</Sub>
+          <Gallery>
+            {PHOTOS.map((p) => (
+              <figure key={p.src}>
+                <img src={p.src} width={p.w} height={p.h} alt={p.alt} loading="lazy" decoding="async" />
+              </figure>
+            ))}
+          </Gallery>
+        </Container>
+      </PageSection>
+
+      <PageSection $alt>
+        <Container>
+          <Heading>
             Three Levels, <Ember>One Clear Path</Ember>
           </Heading>
           <Sub>{levels.intro}</Sub>
@@ -455,30 +500,25 @@ export const KidsBrandPage = ({ schedule }: { schedule: ReactNode }) => {
 
       {page.glance && <GlanceFacts title="The Mighty Tribe" facts={page.glance} />}
 
-      <PageSection $alt>
-        <Container>
-          <TwoCol>
-            <div>
-              <H2>Who it's for</H2>
-              <Bullets>
-                {page.forWhom.map((w) => (
-                  <li key={w}>{w}</li>
-                ))}
-              </Bullets>
-              <ReadMore to={page.relatedPost.path}>
-                Read: {page.relatedPost.title} <ArrowRight size={16} />
-              </ReadMore>
-            </div>
-            <Photos>
-              {page.gallery.map((img) => (
-                <Img key={img.src} image={img} sizes="(min-width: 768px) 25vw, 50vw" />
-              ))}
-            </Photos>
-          </TwoCol>
+      <PageSection>
+        <Container style={{ maxWidth: 820 }}>
+          <Heading>
+            Who It's <Ember>For</Ember>
+          </Heading>
+          <Bullets style={{ marginTop: 10 }}>
+            {page.forWhom.map((w) => (
+              <li key={w}>{w}</li>
+            ))}
+          </Bullets>
+          <div style={{ textAlign: "center" }}>
+            <ReadMore to={page.relatedPost.path}>
+              Read: {page.relatedPost.title} <ArrowRight size={16} />
+            </ReadMore>
+          </div>
         </Container>
       </PageSection>
 
-      <PageSection id="timings">
+      <PageSection $alt id="timings">
         <Container>
           <Heading>
             Timings <Ember>&amp; Fees</Ember>
@@ -488,7 +528,7 @@ export const KidsBrandPage = ({ schedule }: { schedule: ReactNode }) => {
         </Container>
       </PageSection>
 
-      <PageSection $alt>
+      <PageSection>
         <Container style={{ maxWidth: 820 }}>
           <Heading>
             Parents <Ember>Ask</Ember>
