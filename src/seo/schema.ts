@@ -114,7 +114,7 @@ export const localBusinessSchema = () => {
     priceRange: "₹3,333 – ₹77,777",
     currenciesAccepted: "INR",
     ...(sameAs.length && { sameAs }),
-    makesOffer: PROGRAM_SLUGS.map((slug) => ({
+    makesOffer: PROGRAM_SLUGS.filter((s) => s !== "freestyle-parkour").map((slug) => ({
       "@type": "Offer",
       itemOffered: { "@id": serviceId(`/training/${slug}`) },
     })),

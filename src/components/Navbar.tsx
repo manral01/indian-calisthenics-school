@@ -12,7 +12,6 @@ export const NAV_LINKS: [label: string, path: string][] = [
   ["Calisthenics", "/training/calisthenics"],
   ["Kids", "/training/kids"],
   ["Personal Training", "/training/personal-training"],
-  ["Freestyle & Parkour", "/training/freestyle-parkour"],
   [ONLINE.shortName, ONLINE.path],
   ["About", "/about"],
   ["Blog", "/blog"],

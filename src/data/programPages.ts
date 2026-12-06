@@ -187,13 +187,13 @@ export const programPages: Record<ProgramSlug, ProgramPageContent> = {
       note: "Competition track: kids who pass Level 3, or show strong talent in Level 2, can be selected for inter-academy, state and national kids' events, with coach recommendation and parent consent.",
     },
     forWhom: [
-      "Kids aged 3 and up: little ones (3–5) learn Level 1 through games and obstacle courses",
+      "Kids from age 3: little ones learn Level 1 through games and obstacle courses",
       "Children who are new to structured exercise",
       "Active kids who want to learn skills like handstands, flips and vaults",
       "Young athletes who want a strength and coordination base for other sports",
     ],
     glance: [
-      ["Ages", "3 years and up"],
+      ["Ages", "3+"],
       ["What kids learn", "Calisthenics (40%), gymnastics (40%) and parkour (20%), in three levels with skills tests every 3 months"],
       ["Where", `${business.streetAddress}, Madhapur, Hyderabad ${business.postalCode}, near Mindspace and HITEC City. Also at Calisthenics Lab India, Kondapur`],
       ["Timings", "Mon–Fri 5–6 PM and 6–7 PM · Sat–Sun 9–10 AM"],
@@ -215,7 +215,7 @@ export const programPages: Record<ProgramSlug, ProgramPageContent> = {
       {
         question: "What age group is The Mighty Tribe for?",
         answer:
-          "Kids aged 3 and up. Little ones (3–5) learn through games and obstacle courses; older kids move on to real skills and strength work.",
+          "Kids from age 3. Little ones learn through games and obstacle courses; older kids move on to real skills and strength work.",
       },
       {
         question: "How do kids move up a level?",
@@ -235,7 +235,7 @@ export const programPages: Record<ProgramSlug, ProgramPageContent> = {
       {
         question: "Is it safe for children?",
         answer:
-          "Sessions are supervised by coaches. Ages 3–5 train through play; ages 6–9 get coach spotting for all upside-down and flipping skills; ages 10–15 build more strength with careful load on growing joints and no heavy weights.",
+          "Sessions are supervised by coaches. Ages 3–5 train through play; ages 6–9 get coach spotting for all upside-down and flipping skills; older kids build more strength with careful load on growing joints and no heavy weights.",
       },
       {
         question: "Where are the kids classes held?",
@@ -414,5 +414,6 @@ export const programList: ProgramPageContent[] = [
   programPages.calisthenics,
   programPages.kids,
   programPages["personal-training"],
-  programPages["freestyle-parkour"],
+  // Freestyle & parkour is part of the calisthenics program, not a separate page
+  // (/training/freestyle-parkour redirects to /training/calisthenics in vercel.json).
 ];
