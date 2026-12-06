@@ -60,9 +60,8 @@ const Brand = styled(Link)`
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
-    max-width: calc(100% - 116px);
+    max-width: calc(100% - 112px);
     gap: 8px !important;
-    padding-right: 12px !important;
     img {
       width: 30px !important;
       height: 30px !important;
@@ -73,11 +72,7 @@ const Brand = styled(Link)`
   align-items: center;
   gap: 10px;
   min-width: 0;
-  padding: 7px 16px 7px 7px;
-  border: 1px solid rgba(17, 17, 17, 0.12);
-  border-radius: ${({ theme }) => theme.radius.pill};
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(16px);
+  padding: 4px 0;
   color: #111111;
   img {
     width: 34px;
