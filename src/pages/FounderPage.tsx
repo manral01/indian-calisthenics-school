@@ -48,6 +48,11 @@ const MILESTONES = [
 
 const PRESS = [
   {
+    outlet: "The Times of India",
+    title: "How calisthenics is changing the way Hyderabad works out",
+    url: "https://timesofindia.indiatimes.com/entertainment/events/hyderabad/how-calisthenics-is-changing-the-way-hyderabad-works-out/amp_articleshow/129554729.cms",
+  },
+  {
     outlet: "Hyderabad Times, March 2026",
     title: "Leverage Over Load: calisthenics in the city, shared with Hyderabad Calisthenics",
     url: "https://www.instagram.com/p/DV2xqSyDCv3/",
