@@ -52,11 +52,6 @@ const PRESS = [
     title: "Leverage Over Load: calisthenics in the city, shared with Hyderabad Calisthenics",
     url: "https://www.instagram.com/p/DV2xqSyDCv3/",
   },
-  {
-    outlet: "NewsBytes, 2023",
-    title: "Interview with Aman Bisht before the Burningate championship in Italy",
-    url: "https://www.newsbytesapp.com/news/sports/interview-with-calisthenics-player-aman-bisht/story",
-  },
 ];
 
 const Press = styled.ul`

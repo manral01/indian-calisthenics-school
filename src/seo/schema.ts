@@ -59,12 +59,6 @@ export const founderSchema = () => ({
     founder: { "@id": FOUNDER_ID },
     sameAs: [business.hyderabadCalisthenicsInstagram],
   },
-  subjectOf: {
-    "@type": "Article",
-    headline: "#NewsBytesExclusive: Three-time national winner sells food to fund upcoming championship",
-    url: "https://www.newsbytesapp.com/news/sports/interview-with-calisthenics-player-aman-bisht/story",
-    publisher: { "@type": "Organization", name: "NewsBytes" },
-  },
 });
 
 /** The founder page is a profile of one person; this tells Google who it is about. */
