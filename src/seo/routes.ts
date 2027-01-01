@@ -112,14 +112,14 @@ export const routes: RouteMeta[] = [
     path: "/aman-bisht",
     title: "Aman Bisht | Founder, Indian Calisthenics School",
     description:
-      "Aman Bisht: several-time national calisthenics champion who has represented India three times. Founder of Indian Calisthenics School and Hyderabad Calisthenics.",
+      "Aman Bisht, founder of Indian Calisthenics School and of Hyderabad's first calisthenics community. National champion who has represented India three times.",
     page: { kind: "founder" },
     breadcrumbs: [home, { name: "About", path: "/about" }, { name: "Aman Bisht", path: "/aman-bisht" }],
     schema: withCrumbs(
       [home, { name: "About", path: "/about" }, { name: "Aman Bisht", path: "/aman-bisht" }],
       [founderProfileSchema()],
     ),
-    lastmod: SITE_UPDATED,
+    lastmod: "2027-01-01",
   },
   {
     path: "/contact",

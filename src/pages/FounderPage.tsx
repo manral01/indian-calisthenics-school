@@ -9,6 +9,8 @@ import { GlanceFacts } from "../components/QuickFacts";
 // Calisthenics Lab India site; this page links to it instead of repeating it.
 // Only add facts Aman has confirmed.
 const INSTAGRAM = "https://www.instagram.com/gravity_antagonist_sw";
+const LINKEDIN = "https://www.linkedin.com/in/aman-bisht-467551207/";
+const COMMUNITY = "https://www.instagram.com/hyderabad.calisthenics/";
 const FULL_STORY = "https://www.calisthenicslabindia.club/aman-bisht";
 
 const MILESTONES = [
@@ -44,6 +46,38 @@ const MILESTONES = [
   },
 ];
 
+const PRESS = [
+  {
+    outlet: "Hyderabad Times, March 2026",
+    title: "Leverage Over Load: calisthenics in the city, shared with Hyderabad Calisthenics",
+    url: "https://www.instagram.com/p/DV2xqSyDCv3/",
+  },
+  {
+    outlet: "NewsBytes, 2023",
+    title: "Interview with Aman Bisht before the Burningate championship in Italy",
+    url: "https://www.newsbytesapp.com/news/sports/interview-with-calisthenics-player-aman-bisht/story",
+  },
+];
+
+const Press = styled.ul`
+  display: grid;
+  gap: 12px;
+  max-width: 760px;
+  a {
+    display: block;
+    padding: 18px 20px;
+    border: 1px solid rgba(255, 106, 0, 0.35);
+    border-radius: ${({ theme }) => theme.radius.md};
+  }
+  a:hover {
+    background: rgba(255, 106, 0, 0.08);
+  }
+  strong {
+    display: block;
+    margin-top: 6px;
+    line-height: 1.5;
+  }
+`;
 const Timeline = styled.ol`
   display: grid;
   gap: 0;
@@ -125,7 +159,7 @@ export const FounderPage = () => (
       eyebrow="Founder"
       title="Aman Bisht"
       intro={[
-        "Aman Bisht is a calisthenics athlete and coach from Dehradun who lives in Hyderabad. He is a several-time national calisthenics champion, has represented India three times, and founded Indian Calisthenics School, Calisthenics Lab India and the Hyderabad Calisthenics community.",
+        "Aman Bisht is a calisthenics athlete and coach from Dehradun who lives in Hyderabad. He is a several-time national calisthenics champion, has represented India three times, and founded Hyderabad Calisthenics, the first calisthenics community in Hyderabad, as well as Indian Calisthenics School and Calisthenics Lab India.",
       ]}
       image={{
         src: "/founder/aman-stage-talk.webp",
@@ -141,7 +175,7 @@ export const FounderPage = () => (
       facts={[
         ["Who", "Calisthenics athlete and coach from Dehradun, based in Hyderabad, with 10 years in calisthenics"],
         ["Titles", "Several-time national calisthenics champion; represented India three times (Italy 2023, Russia 2024, Asian Championship of Freestyle, Mumbai 2024: third in Asia)"],
-        ["Founded", "Indian Calisthenics School (Madhapur), Calisthenics Lab India (Kondapur), The Mighty Tribe kids program and the Hyderabad Calisthenics community"],
+        ["Founded", "Indian Calisthenics School (Madhapur), Calisthenics Lab India (Kondapur), The Mighty Tribe kids program and Hyderabad Calisthenics, the city's first calisthenics community"],
         ["Coaching", "Coaching since around 2019; judges calisthenics competitions across India; hundreds of workshops in schools, colleges and companies"],
         ["Instagram", "@gravity_antagonist_sw"],
       ]}
@@ -164,6 +198,33 @@ export const FounderPage = () => (
 
     <PageSection>
       <Container>
+        <H2>Who founded Hyderabad's first calisthenics community?</H2>
+        <Lead>
+          Aman Bisht did. He started Hyderabad Calisthenics, the first calisthenics community in the city, so that people
+          training separately could meet. Follow it on{" "}
+          <a href={COMMUNITY} target="_blank" rel="noopener" style={{ textDecoration: "underline" }}>Instagram</a>.
+        </Lead>
+      </Container>
+    </PageSection>
+
+    <PageSection $alt>
+      <Container>
+        <H2>In the press</H2>
+        <Press>
+          {PRESS.map((p) => (
+            <li key={p.url}>
+              <a href={p.url} target="_blank" rel="noopener">
+                <When>{p.outlet}</When>
+                <strong>{p.title}</strong>
+              </a>
+            </li>
+          ))}
+        </Press>
+      </Container>
+    </PageSection>
+
+    <PageSection>
+      <Container>
         <H2>A coach who trains coaches</H2>
         <Lead>
           Both athletes Aman trained in Dehradun now coach alongside him in Hyderabad. Coaches who were already teaching
@@ -172,7 +233,8 @@ export const FounderPage = () => (
         <Lead>
           At {business.name} he is the founder and owner. Group batches are led by the coaching team, and Aman takes
           personal training clients. <Link to="/about" style={{ textDecoration: "underline" }}>More about the school</Link>. Follow Aman on{" "}
-          <a href={INSTAGRAM} target="_blank" rel="noopener me" style={{ textDecoration: "underline" }}>Instagram</a>.
+          <a href={INSTAGRAM} target="_blank" rel="noopener me" style={{ textDecoration: "underline" }}>Instagram</a> and{" "}
+          <a href={LINKEDIN} target="_blank" rel="noopener me" style={{ textDecoration: "underline" }}>LinkedIn</a>.
         </Lead>
         <Photos>
           <img src="/founder/aman-judging.webp" alt="Aman Bisht on the judging panel at a calisthenics competition" width={1598} height={1066} loading="lazy" />
