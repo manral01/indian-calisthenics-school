@@ -31,7 +31,7 @@ export const founderSchema = () => ({
   name: business.founder.name,
   jobTitle: "Calisthenics athlete, coach and founder",
   description:
-    "Indian calisthenics athlete and coach from Dehradun, based in Hyderabad. Several-time national calisthenics champion who has represented India three times, and a competition judge. Founder of Indian Calisthenics School (Madhapur), Calisthenics Lab India (Kondapur) and the Hyderabad Calisthenics community.",
+    "Indian calisthenics athlete and coach from Dehradun, based in Hyderabad. Several-time national calisthenics champion who has represented India three times, and a competition judge. Founder of Indian Calisthenics School (Madhapur), Calisthenics Lab India (Kondapur) and Hyderabad Calisthenics, the city's first calisthenics community.",
   url: absoluteUrl("/aman-bisht"),
   mainEntityOfPage: absoluteUrl("/aman-bisht"),
   image: absoluteUrl("/founder/aman-square.webp"),
@@ -43,7 +43,7 @@ export const founderSchema = () => ({
     "Several-time national calisthenics champion",
   ],
   // The same person's profile on the sister academy's site
-  sameAs: ["https://www.instagram.com/gravity_antagonist_sw", CLI_FOUNDER_PAGE],
+  sameAs: ["https://www.instagram.com/gravity_antagonist_sw", "https://www.linkedin.com/in/aman-bisht-467551207/", CLI_FOUNDER_PAGE],
   worksFor: [
     { "@id": ORG_ID },
     {
@@ -55,6 +55,8 @@ export const founderSchema = () => ({
   memberOf: {
     "@type": "Organization",
     name: "Hyderabad Calisthenics",
+    description: "The first calisthenics community in Hyderabad, founded by Aman Bisht.",
+    founder: { "@id": FOUNDER_ID },
     sameAs: [business.hyderabadCalisthenicsInstagram],
   },
 });
@@ -64,7 +66,7 @@ export const founderProfileSchema = () => ({
   "@context": "https://schema.org",
   "@type": "ProfilePage",
   dateCreated: "2026-11-10T00:00:00+05:30",
-  dateModified: "2026-11-11T00:00:00+05:30",
+  dateModified: "2027-01-01T00:00:00+05:30",
   mainEntity: founderSchema(),
 });
 
